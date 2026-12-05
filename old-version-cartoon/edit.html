@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit "Landing in Autumn" 编辑</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.4 "Segoe UI","Microsoft YaHei",Arial,sans-serif;background:#f4ecdf;color:#3a2a1a;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#5a3418;color:#fbefd8;flex-wrap:wrap}
+header h1{font-size:18px;margin:0 auto 0 0;font-weight:600}
+header .status{font-size:13px;opacity:.85}
+main{flex:1;display:flex;min-height:0}
+#left{width:560px;max-width:48%;display:flex;flex-direction:column;border-right:1px solid #d8c7aa;background:#fbf6ec}
+#right{flex:1;overflow:auto;padding:10px 14px;min-width:0}
+.tabs{display:flex;border-bottom:2px solid #d8c7aa;background:#efe3cd}
+.tabs button{flex:1;padding:10px 6px;border:0;background:none;font:inherit;font-weight:600;cursor:pointer;color:#6b4a2a;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:#a0481a;border-bottom-color:#c4622b;background:#fbf6ec}
+.pane{display:none;overflow:auto;padding:12px 14px;flex:1}
+.pane.on{display:block}
+.btn{font:inherit;border:1px solid #b99a6c;background:#fff;color:#4a2f14;border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn:hover{background:#fff4de}
+.btn.primary{background:#c4622b;border-color:#a0481a;color:#fff;font-weight:600}
+.btn.primary:hover{background:#d4723b}
+.btn.sm{padding:3px 8px;font-size:13px}
+.btn.ghost{background:transparent}
+.btn.danger{color:#a02020;border-color:#cf8a8a}
+header .btn{border-color:#8a6a40}
+.zh{color:#8a6a40;font-size:.88em;margin-left:5px;font-weight:400}
+header .zh{color:#e8cfa5}
+h3{margin:18px 0 6px;font-size:15px;color:#7a3a14;border-bottom:1px solid #e1d2b6;padding-bottom:3px}
+h3:first-child{margin-top:2px}
+.f{display:block;margin:7px 0}
+.f .lbl{display:block;font-weight:600;font-size:13px;margin-bottom:2px}
+.f input[type=text],.f input[type=number],.f select,.f textarea{width:100%;font:inherit;padding:5px 7px;border:1px solid #cdb994;border-radius:5px;background:#fff}
+.f textarea{resize:vertical}
+.f.chk{display:flex;align-items:center;gap:8px}
+.f.chk .lbl{margin:0}
+.f input[type=color]{width:56px;height:30px;padding:0;border:1px solid #cdb994;border-radius:5px;background:#fff}
+.f input[type=range]{width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.hint{font-size:12.5px;color:#8a7358;margin:2px 0 4px}
+.fileline{display:flex;gap:5px}
+.fileline input{flex:1}
+.thumb{max-height:90px;max-width:100%;border:1px solid #cdb994;border-radius:4px;margin-top:4px;display:block}
+.note{font-size:12.5px;margin-top:3px}
+.note.bad{color:#a02020}
+.note.ok{color:#2c6a3a}
+audio{width:100%;margin-top:4px;height:32px}
+.list{border:1px solid #d8c7aa;border-radius:6px;background:#fff;margin-bottom:8px}
+.item{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid #eee3cd;cursor:pointer}
+.item:last-child{border-bottom:0}
+.item.sel{background:#ffe9c4}
+.item .num{width:22px;color:#a08a68;font-size:13px;text-align:right}
+.item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .nm small{color:#8a7358}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.3)}
+.sub{display:grid;grid-template-columns:70px 1fr 28px;gap:6px;margin-bottom:5px}
+.sub input{font:inherit;padding:4px 6px;border:1px solid #cdb994;border-radius:5px;min-width:0}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px}
+.links label{display:flex;align-items:center;gap:5px;font-size:14px}
+.block{border:1px solid #d8c7aa;border-radius:8px;background:#fff;padding:9px 11px;margin-bottom:10px}
+.block .sw{height:16px;border-radius:4px;margin:4px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+/* preview */
+.pvbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.seg{display:inline-flex}
+.seg button{border-radius:0}
+.seg button:first-child{border-radius:6px 0 0 6px}
+.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg button.on{background:#c4622b;color:#fff;border-color:#a0481a}
+.seg button.on .zh,.btn.primary .zh{color:#fff0d8}
+#pvwrap{position:relative;background:#000;overflow:hidden;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#ifr{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:#000}
+#ovl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ovl .box{position:absolute;border:3px dashed rgba(255,255,255,.9);background:rgba(255,255,255,.14);color:#fff;font:600 28px "Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;cursor:grab;text-shadow:0 1px 4px #000;user-select:none;touch-action:none;border-radius:6px}
+#ovl .box.sel{border-color:#ffd24a;background:rgba(255,210,74,.28);border-style:solid}
+#ovl .box.prop{border-radius:50%;width:120px;height:120px;font-size:44px}
+#ovl .box:active{cursor:grabbing}
+.banner{background:#fff3cd;border-bottom:1px solid #e6cf85;padding:7px 14px;display:flex;gap:10px;align-items:center}
+.modalbg{position:fixed;inset:0;background:rgba(40,25,10,.55);display:flex;align-items:center;justify-content:center;z-index:99}
+.modal{background:#fffaf0;border-radius:10px;padding:18px 22px;max-width:640px;width:92%;max-height:90vh;overflow:auto;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.modal h2{margin:0 0 10px;font-size:19px;color:#7a3a14}
+.modal ol{padding-left:20px}
+.modal li{margin:7px 0}
+code{background:#f0e4cc;padding:1px 5px;border-radius:3px;font-size:13px}
+.hidden{display:none!important}
+@media (max-width:1000px){main{flex-direction:column;overflow:auto}#left{width:100%;max-width:none;height:70vh;flex:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Landing in Autumn — edit mode <span class="zh">编辑模式</span></h1>
+  <span class="status" id="status"></span>
+  <button class="btn sm" id="undo" title="Ctrl+Z">↶ Undo<span class="zh">撤销</span></button>
+  <button class="btn sm" id="openfile">Open a cards.js…<span class="zh">打开文件</span></button>
+  <input type="file" id="openinput" accept=".js" hidden>
+  <button class="btn primary" id="save">💾 Save cards.js<span class="zh">保存</span></button>
+</header>
+<div id="banner" class="banner hidden"></div>
+<main>
+  <section id="left">
+    <div class="tabs">
+      <button data-tab="cards" class="on">Cards<span class="zh">卡片</span></button>
+      <button data-tab="scenes">Backgrounds<span class="zh">背景场景</span></button>
+      <button data-tab="settings">Settings<span class="zh">设置</span></button>
+    </div>
+    <div class="pane on" id="p-cards"></div>
+    <div class="pane" id="p-scenes"></div>
+    <div class="pane" id="p-settings"></div>
+  </section>
+  <section id="right">
+    <div class="pvbar">
+      <span class="seg"><button class="btn sm on" id="mArrange">Arrange<span class="zh">摆放</span></button><button class="btn sm" id="mPlay">Play<span class="zh">试玩</span></button></span>
+      <button class="btn sm" id="pvCard">▶ Show selected card<span class="zh">看这张卡</span></button>
+      <button class="btn sm" id="pvOver">Overview<span class="zh">总览</span></button>
+      <button class="btn sm" id="pvIntro">Opening<span class="zh">开场</span></button>
+      <label style="font-size:13px"><input type="checkbox" id="pvSound"> Sound<span class="zh">声音</span></label>
+    </div>
+    <div class="hint" id="pvHint"></div>
+    <div id="pvwrap"><iframe id="ifr" title="preview"></iframe><div id="ovl"></div></div>
+  </section>
+</main>
+<div id="modal" class="modalbg hidden"><div class="modal" id="modalBody"></div></div>
+
+<!-- Loads the current data. If this fails the editor starts empty. -->
+<script src="data/cards.js"></script>
+<script>
+(function () {
+'use strict';
+/* ===================== helpers ===================== */
+function $(s, p) { return (p || document).querySelector(s); }
+function el(tag, cls, parent, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); if (text != null) e.textContent = text; return e; }
+function zh(parent, t) { if (t) el('span', 'zh', parent, t); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function btn(parent, en, zhText, cls, fn) { var b = el('button', 'btn ' + (cls || ''), parent, en); zh(b, zhText); if (fn) b.addEventListener('click', fn); return b; }
+var PIN_COLORS = ['#c0392b', '#2e86ab', '#e0a526', '#3d8b5a', '#8e44ad', '#d35400', '#16a085'];
+var DRAFT_KEY = 'lia-edit-draft:' + location.pathname;
+
+/* ===================== state ===================== */
+var S, selId = null, blobs = {}, pending = {}, dirty = false, focus = null, mode = 'arrange', sc = 0.3, ui = {}, hist = [], histLast = '';
+
+function normalize(d) {
+  d = clone(d || {});
+  var c = d.config = d.config || {};
+  c.opening = Object.assign({ enabled: true, text: '', textZh: '', hint: 'Click or press any key to begin' }, c.opening || {});
+  if (typeof c.zoom !== 'number') c.zoom = 2.5;
+  c.wrap = !!c.wrap; c.yarnSlack = (typeof c.yarnSlack === 'number' && c.yarnSlack >= 0) ? c.yarnSlack : 0; c.cardW = c.cardW || 280; c.cardH = c.cardH || 210;
+  if (!c.boardImage) c.boardImage = null;
+  c.fallbackLeaves = c.fallbackLeaves !== false; c.ambientOnStart = c.ambientOnStart !== false;
+  c.ambient = Object.assign({ dry: null, wet: null }, c.ambient || {});
+  c.props = Object.assign({ headphones: null, leaf: null }, c.props || {});
+  d.scenes = d.scenes || {};
+  if (!d.scenes['default']) d.scenes['default'] = { colors: ['#c98a35', '#6e3414'] };
+  Object.keys(d.scenes).forEach(function (k) { var s = d.scenes[k]; s.video = s.video || ''; s.colors = (s.colors || []).concat(['#a0602a', '#40201a']).slice(0, 2); });
+  d.prompts = d.prompts || {};
+  var cards = (d.cards || []).map(function (k) {
+    k.who = k.who || ''; k.lang = k.lang || ''; k.x = k.x || 960; k.y = k.y || 540; k.rot = k.rot || 0;
+    k.scene = k.scene || 'default'; k.photo = k.photo || ''; k.caption = k.caption || ''; k.audio = k.audio || '';
+    k.duration = k.duration || 12; k.subs = k.subs || []; k.original = k.original || ''; k.zh = k.zh || ''; k.links = k.links || [];
+    if (!k.pin) k.pin = PIN_COLORS[0];
+    return k;
+  });
+  // route order: `order` first, then any card that was not in it
+  var by = {}; cards.forEach(function (k) { by[k.id] = k; });
+  var out = [], seen = {};
+  (d.order || []).forEach(function (id) { if (by[id] && !seen[id]) { out.push(by[id]); seen[id] = 1; } });
+  cards.forEach(function (k) { if (!seen[k.id]) out.push(k); });
+  d.cards = out; delete d.order;
+  return d;
+}
+function byId(id) { for (var i = 0; i < S.cards.length; i++) if (S.cards[i].id === id) return S.cards[i]; return null; }
+function curCard() { return byId(selId); }
+
+/* ===================== serialise to cards.js ===================== */
+function clean() {
+  var c = S.config, o = { config: {}, scenes: {}, prompts: {}, order: [], cards: [] };
+  o.config = {
+    opening: { enabled: !!c.opening.enabled, text: c.opening.text, textZh: c.opening.textZh, hint: c.opening.hint },
+    zoom: c.zoom, wrap: !!c.wrap, yarnSlack: c.yarnSlack, cardW: c.cardW, cardH: c.cardH, boardImage: c.boardImage || null,
+    fallbackLeaves: !!c.fallbackLeaves, ambientOnStart: !!c.ambientOnStart,
+    ambient: { dry: c.ambient.dry || null, wet: c.ambient.wet || null },
+    props: { headphones: c.props.headphones || null, leaf: c.props.leaf || null }
+  };
+  Object.keys(S.scenes).forEach(function (k) { var s = S.scenes[k], r = {}; if (s.video) r.video = s.video; r.colors = s.colors.slice(); o.scenes[k] = r; });
+  Object.keys(S.prompts).forEach(function (k) { o.prompts[k] = S.prompts[k]; });
+  S.cards.forEach(function (k) {
+    o.order.push(k.id);
+    var r = { id: k.id, who: k.who, lang: k.lang, prompt: k.prompt, x: Math.round(k.x), y: Math.round(k.y), rot: k.rot, pin: k.pin, scene: k.scene };
+    if (k.photo) r.photo = k.photo; if (k.caption) r.caption = k.caption; if (k.audio) r.audio = k.audio;
+    r.duration = k.duration;
+    r.subs = k.subs.filter(function (s) { return s.zh !== '' || s.t !== ''; }).map(function (s) { return { t: Number(s.t) || 0, zh: s.zh }; });
+    r.original = k.original; r.zh = k.zh; r.links = k.links.filter(function (id) { return byId(id); });
+    o.cards.push(r);
+  });
+  return o;
+}
+var HEADER = '/* ==========================================================================\n' +
+'   LANDING IN AUTUMN — DATA TABLE\n' +
+'   This file was written by edit.html (edit mode). You can still edit it by hand.\n' +
+'   Everything the page shows lives here.\n' +
+'   Coordinates are in a fixed 1920x1080 "stage". A card\'s (x, y) is its CENTRE.\n' +
+'   Card fields: id, who, lang, prompt, x, y, rot (tilt), pin (colour), scene,\n' +
+'   photo, caption, audio, duration, subs [{t: seconds, zh: "..."}], original, zh,\n' +
+'   links (ids of cards joined by yarn). `order` is the Left/Right route.\n' +
+'   Missing audio/video/image files never break the page.\n' +
+'   ========================================================================== */\n\n';
+function serialize() {
+  var j = JSON.stringify(clean(), null, 2);
+  j = j.replace(/\{\s*"t": ([-\d.]+),\s*"zh": ("(?:[^"\\]|\\.)*")\s*\}/g, '{ "t": $1, "zh": $2 }');
+  j = j.replace(/\[\s*\n\s*("(?:[^"\\\n]|\\.)*"(?:,\s*\n\s*"(?:[^"\\\n]|\\.)*")*)\s*\n\s*\]/g, function (m, g) { return '[ ' + g.replace(/,\s*\n\s*/g, ', ') + ' ]'; });
+  return HEADER + 'window.LIA = ' + j + ';\n';
+}
+function allPaths() {
+  var p = [], c = S.config; if (c.boardImage) p.push(c.boardImage); if (c.ambient.dry) p.push(c.ambient.dry); if (c.ambient.wet) p.push(c.ambient.wet);
+  Object.keys(S.scenes).forEach(function (k) { if (S.scenes[k].video) p.push(S.scenes[k].video); });
+  S.cards.forEach(function (k) { if (k.photo) p.push(k.photo); if (k.audio) p.push(k.audio); });
+  return p;
+}
+
+/* ===================== change tracking, draft, undo ===================== */
+var tPrev, tHist, statusEl = $('#status');
+function setStatus(msg) {
+  statusEl.textContent = msg || (dirty ? 'Changes not saved to cards.js yet 还没保存到文件' : 'No changes 没有改动');
+}
+function changed() {
+  dirty = true; setStatus();
+  clearTimeout(tPrev); tPrev = setTimeout(rebuildPreview, 450);
+  clearTimeout(tHist); tHist = setTimeout(pushHist, 500);
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), data: clean() })); } catch (e) {}
+  renderOverlay();
+}
+function pushHist() { var j = JSON.stringify(clean()); if (j !== histLast) { hist.push(histLast); histLast = j; if (hist.length > 100) hist.shift(); } }
+function undo() {
+  pushHist(); if (!hist.length) return;
+  var prev = hist.pop(); if (!prev) return; histLast = prev;
+  S = normalize(JSON.parse(prev)); if (!byId(selId)) selId = S.cards.length ? S.cards[0].id : null;
+  renderAll(); dirty = true; setStatus(); rebuildPreview();
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), data: clean() })); } catch (e) {}
+}
+$('#undo').addEventListener('click', undo);
+addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z') && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); } });
+addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ===================== modal ===================== */
+function modal(build) { var b = $('#modalBody'); b.innerHTML = ''; build(b); $('#modal').classList.remove('hidden'); }
+function closeModal() { $('#modal').classList.add('hidden'); }
+$('#modal').addEventListener('mousedown', function (e) { if (e.target === this) closeModal(); });
+function ask(msg, yes, cb) {
+  modal(function (b) { el('p', '', b, msg); var r = el('div', 'btns', b); btn(r, yes, '', 'danger', function () { closeModal(); cb(); }); btn(r, 'Cancel', '取消', '', closeModal); });
+}
+
+/* ===================== field builders ===================== */
+function label(parent, en, zhText, tag) { var f = el(tag || 'label', 'f', parent); var l = el('span', 'lbl', f, en); zh(l, zhText); return f; }
+function field(parent, en, zhText, kind, obj, key, o) {
+  o = o || {};
+  var f = label(parent, en, zhText), i;
+  if (kind === 'area') { i = el('textarea', '', f); i.rows = o.rows || 3; i.value = obj[key] == null ? '' : obj[key]; }
+  else if (kind === 'select') { i = el('select', '', f); o.options.forEach(function (op) { var x = el('option', '', i, op.label); x.value = op.value; }); i.value = obj[key]; }
+  else {
+    i = el('input', '', f); i.type = { num: 'number', check: 'checkbox', color: 'color', range: 'range', text: 'text' }[kind];
+    if (kind === 'check') { i.checked = !!obj[key]; f.classList.add('chk'); f.insertBefore(i, f.firstChild); } else i.value = obj[key] == null ? '' : obj[key];
+    ['min', 'max', 'step'].forEach(function (a) { if (o[a] != null) i[a] = o[a]; });
+  }
+  i.addEventListener('input', function () {
+    var v;
+    if (kind === 'check') v = i.checked;
+    else if (kind === 'num' || kind === 'range') { v = parseFloat(i.value); if (isNaN(v)) return; }
+    else if (kind === 'select' && o.number) v = Number(i.value);
+    else v = i.value;
+    obj[key] = v; changed(); if (o.after) o.after(v, i);
+  });
+  return i;
+}
+// text path + "Choose file" button. We cannot copy files for her, so we remember the name and tell her where to put it.
+function fileField(parent, en, zhText, obj, key, folder, accept, o) {
+  o = o || {};
+  var f = label(parent, en, zhText, 'div'), line = el('div', 'fileline', f);
+  var t = el('input', '', line); t.type = 'text'; t.placeholder = folder + 'file-name'; t.value = obj[key] || '';
+  var h = el('input', '', f); h.type = 'file'; h.accept = accept; h.hidden = true;
+  var b = btn(line, 'Choose…', '选择', 'sm', function () { h.click(); });
+  btn(line, '✕', '', 'sm ghost', function () { set(''); });
+  var note = el('div', 'note', f);
+  function show() { var p = obj[key]; note.textContent = ''; note.className = 'note'; if (p && pending[p]) { note.textContent = '→ Remember to copy "' + pending[p] + '" into the ' + folder + ' folder. 记得把文件放进 ' + folder + ' 文件夹'; note.className = 'note ok'; } if (o.show) o.show(p, note); }
+  function set(p) { obj[key] = p || (o.nullable ? null : ''); t.value = p || ''; show(); changed(); if (o.after) o.after(p); }
+  t.addEventListener('input', function () { obj[key] = t.value.trim() || (o.nullable ? null : ''); show(); changed(); if (o.after) o.after(obj[key]); });
+  h.addEventListener('change', function () {
+    var file = h.files[0]; if (!file) return; var p = folder + file.name;
+    blobs[p] = URL.createObjectURL(file); pending[p] = file.name;
+    t.value = p; obj[key] = p; show(); changed();
+    if (o.picked) o.picked(file, p); if (o.after) o.after(p);
+  });
+  show(); f._show = show;
+  return f;
+}
+
+/* ===================== LEFT: cards tab ===================== */
+var paneCards = $('#p-cards');
+function renderCards() {
+  paneCards.innerHTML = ''; ui = {};
+  el('h3', '', paneCards, 'Cards on the board 板上的卡片');
+  el('div', 'hint', paneCards, 'Top to bottom = the order of the Left/Right keys. 从上到下 = 左右键翻卡片的顺序。');
+  ui.list = el('div', 'list', paneCards);
+  var r = el('div', 'btns', paneCards);
+  btn(r, '＋ Add a card', '新卡片', 'primary', addCard);
+  ui.form = el('div', '', paneCards);
+  renderList(); renderForm();
+}
+function renderList() {
+  var L = ui.list; if (!L) return; L.innerHTML = '';
+  if (!S.cards.length) el('div', 'item', L, 'No cards yet. Click “Add a card”. 还没有卡片');
+  S.cards.forEach(function (c, i) {
+    var it = el('div', 'item' + (c.id === selId ? ' sel' : ''), L);
+    el('span', 'num', it, String(i + 1));
+    var d = el('span', 'dot', it); d.style.background = c.pin;
+    var nm = el('span', 'nm', it, c.who || '(no name)'); el('small', '', nm, c.lang ? '  · ' + c.lang : '');
+    var up = btn(it, '↑', '', 'sm ghost', function (e) { e.stopPropagation(); move(i, -1); }); up.title = 'Move up 上移';
+    var dn = btn(it, '↓', '', 'sm ghost', function (e) { e.stopPropagation(); move(i, 1); }); dn.title = 'Move down 下移';
+    it.addEventListener('click', function () { selectCard(c.id); });
+  });
+}
+function selectCard(id) { selId = id; renderList(); renderForm(); renderOverlay(); }
+function move(i, d) { var j = i + d; if (j < 0 || j >= S.cards.length) return; var t = S.cards[i]; S.cards[i] = S.cards[j]; S.cards[j] = t; renderList(); changed(); }
+function newId() { var n = S.cards.length + 1; while (byId('c' + n)) n++; return 'c' + n; }
+function firstPrompt() { var k = Object.keys(S.prompts); return k.length ? Number(k[0]) : 1; }
+function addCard() {
+  var n = S.cards.length;
+  var c = { id: newId(), who: 'New friend 新朋友', lang: '', prompt: firstPrompt(), x: 700 + (n % 6) * 90, y: 400 + (n % 4) * 70, rot: 0, pin: PIN_COLORS[n % PIN_COLORS.length],
+    scene: 'default', photo: '', caption: '', audio: '', duration: 12, subs: [], original: '', zh: '', links: [] };
+  S.cards.push(c); selId = c.id; renderList(); renderForm(); changed();
+  ui.list.scrollTop = ui.list.scrollHeight;
+}
+function dupCard() {
+  var c = curCard(); if (!c) return; var d = clone(c); d.id = newId(); d.who = c.who + ' (copy)'; d.x = Math.min(1800, c.x + 60); d.y = Math.min(1000, c.y + 60); d.links = [];
+  S.cards.splice(S.cards.indexOf(c) + 1, 0, d); selId = d.id; renderList(); renderForm(); changed();
+}
+function delCard() {
+  var c = curCard(); if (!c) return;
+  ask('Delete the card “' + c.who + '”? You can press Undo afterwards. 删除这张卡片？之后可以撤销。', 'Yes, delete 删除', function () {
+    var i = S.cards.indexOf(c); S.cards.splice(i, 1);
+    S.cards.forEach(function (k) { k.links = k.links.filter(function (id) { return id !== c.id; }); });
+    var n = S.cards[Math.min(i, S.cards.length - 1)]; selId = n ? n.id : null; renderList(); renderForm(); changed();
+  });
+}
+function promptOptions() { return Object.keys(S.prompts).map(function (k) { return { value: k, label: k + ' · ' + S.prompts[k] }; }); }
+function sceneOptions() { return Object.keys(S.scenes).map(function (k) { return { value: k, label: k }; }); }
+
+function renderForm() {
+  var F = ui.form; if (!F) return; F.innerHTML = ''; ui.x = ui.y = null;
+  var c = curCard(); if (!c) return;
+  var h = el('h3', '', F, 'Edit: ' + (c.who || 'card')); zh(h, '编辑这张卡片');
+  var r = el('div', 'row2', F);
+  field(r, 'Name on the card', '名字', 'text', c, 'who', { after: renderList });
+  field(r, 'Language', '语言', 'text', c, 'lang', { after: renderList });
+  if (!S.prompts[c.prompt] && Object.keys(S.prompts).length) { /* unknown prompt number: still show it */ }
+  var po = promptOptions(); if (!S.prompts[c.prompt]) po.unshift({ value: c.prompt, label: String(c.prompt) });
+  field(F, 'Which question (tag on the card)', '问题', 'select', c, 'prompt', { options: po, number: true });
+
+  el('h3', '', F, 'Picture 照片');
+  var pf = fileField(F, 'Photo file', '照片', c, 'photo', 'assets/board/', 'image/*', { show: function (p, note) {
+    var th = $('.thumb', pf); if (th) th.remove(); if (!p) return;
+    th = el('img', 'thumb', pf); th.src = blobs[p] || p;
+    th.onerror = function () { th.remove(); if (!pending[p]) { note.textContent = 'Not found yet in the folder — the board shows a striped placeholder. 文件夹里还没有这张图'; note.className = 'note bad'; } };
+  } });
+  field(F, 'Short caption under the picture', '图片说明', 'text', c, 'caption');
+
+  el('h3', '', F, 'Recording 录音');
+  var af = fileField(F, 'Audio file (mp3 / m4a / ogg)', '音频', c, 'audio', 'assets/audio/', 'audio/*', {
+    picked: function (file, p) { var a = new Audio(blobs[p]); a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration)) { c.duration = Math.round(a.duration); if (ui.dur) ui.dur.value = c.duration; changed(); } }); },
+    show: function (p) { var old = $('audio', af); if (old) old.remove(); if (p) { var au = el('audio', '', af); au.controls = true; au.src = blobs[p] || p; } }
+  });
+  ui.dur = field(F, 'Length in seconds (only used if there is no audio file)', '时长(秒)', 'num', c, 'duration', { min: 1, step: 1 });
+
+  el('h3', '', F, 'Chinese subtitles 中文字幕');
+  el('div', 'hint', F, 'Each line appears at the second you give. 每一行在对应的秒数出现。');
+  var sb = el('div', '', F);
+  function renderSubs() {
+    sb.innerHTML = '';
+    c.subs.forEach(function (s, i) {
+      var row = el('div', 'sub', sb);
+      var t = el('input', '', row); t.type = 'number'; t.min = 0; t.step = 0.5; t.value = s.t; t.title = 'seconds 秒';
+      var z = el('input', '', row); z.type = 'text'; z.value = s.zh; z.placeholder = '中文字幕';
+      t.addEventListener('input', function () { s.t = parseFloat(t.value) || 0; changed(); });
+      t.addEventListener('change', function () { c.subs.sort(function (a, b) { return a.t - b.t; }); renderSubs(); changed(); });
+      z.addEventListener('input', function () { s.zh = z.value; changed(); });
+      btn(row, '✕', '', 'sm ghost', function () { c.subs.splice(i, 1); renderSubs(); changed(); });
+    });
+    var last = c.subs.length ? c.subs[c.subs.length - 1].t : -5;
+    btn(sb, '＋ Add a subtitle line', '加一行', 'sm', function () { c.subs.push({ t: last + 5, zh: '' }); renderSubs(); changed(); var ins = sb.querySelectorAll('.sub input[type=text]'); if (ins.length) ins[ins.length - 1].focus(); });
+  }
+  renderSubs();
+
+  el('h3', '', F, 'Back of the card 卡片背面');
+  field(F, 'Original handwriting text', '手写原文', 'area', c, 'original', { rows: 3 });
+  field(F, 'Chinese translation', '中文翻译', 'area', c, 'zh', { rows: 3 });
+
+  el('h3', '', F, 'Look & place 外观与位置');
+  field(F, 'Background when this card is opened', '打开这张卡时的背景', 'select', c, 'scene', { options: sceneOptions() });
+  var pr = el('div', 'row2', F);
+  field(pr, 'Pin colour', '图钉颜色', 'color', c, 'pin', { after: renderList });
+  field(pr, 'Tilt (degrees)', '倾斜角度', 'range', c, 'rot', { min: -15, max: 15, step: 1 });
+  var pp = el('div', 'row2', F);
+  ui.x = field(pp, 'Position across (x)', '横向位置', 'num', c, 'x', { min: 0, max: 1920, step: 5 });
+  ui.y = field(pp, 'Position down (y)', '纵向位置', 'num', c, 'y', { min: 0, max: 1080, step: 5 });
+  el('div', 'hint', F, 'Tip: in “Arrange” on the right, just drag the card. 提示：在右边“摆放”模式下直接拖动卡片。');
+
+  el('h3', '', F, 'Yarn: joined to… 毛线连接');
+  var lk = el('div', 'links', F), others = S.cards.filter(function (k) { return k !== c; });
+  if (!others.length) el('span', 'hint', lk, 'No other cards yet.');
+  others.forEach(function (o) {
+    var on = c.links.indexOf(o.id) >= 0 || o.links.indexOf(c.id) >= 0;
+    var l = el('label', '', lk), cb = el('input', '', l); cb.type = 'checkbox'; cb.checked = on; el('span', '', l, o.who || o.id);
+    cb.addEventListener('change', function () {
+      if (cb.checked) { if (c.links.indexOf(o.id) < 0) c.links.push(o.id); }
+      else { c.links = c.links.filter(function (id) { return id !== o.id; }); o.links = o.links.filter(function (id) { return id !== c.id; }); }
+      changed();
+    });
+  });
+  var b = el('div', 'btns', F);
+  btn(b, '▶ Show this card in preview', '预览这张卡', 'primary', function () { focus = selId; setMode('play'); rebuildPreview(true); });
+  btn(b, 'Duplicate', '复制', '', dupCard);
+  btn(b, 'Delete', '删除', 'danger', delCard);
+}
+
+/* ===================== LEFT: scenes tab ===================== */
+var paneScenes = $('#p-scenes');
+function usedBy(key) { return S.cards.filter(function (c) { return c.scene === key; }).length; }
+function renderScenes() {
+  paneScenes.innerHTML = '';
+  el('h3', '', paneScenes, 'Background scenes 背景场景');
+  el('div', 'hint', paneScenes, 'A scene is the video (or colour wash) behind the board. Each card picks one. 场景 = 板子后面的背景视频（没有视频时显示渐变色）。每张卡可以选一个。');
+  Object.keys(S.scenes).forEach(function (key) {
+    var s = S.scenes[key], b = el('div', 'block', paneScenes);
+    var head = el('div', '', b); el('b', '', head, key);
+    el('span', 'zh', head, key === 'default' ? '（总览时的背景，不能删除）' : '（' + usedBy(key) + ' 张卡使用）');
+    var sw = el('div', 'sw', b);
+    function paint() { sw.style.background = 'linear-gradient(90deg,' + s.colors[0] + ',' + s.colors[1] + ')'; }
+    paint();
+    var cr = el('div', 'row2', b);
+    field(cr, 'Colour 1', '颜色 1', 'color', s.colors, 0, { after: paint });
+    field(cr, 'Colour 2', '颜色 2', 'color', s.colors, 1, { after: paint });
+    fileField(b, 'Video file (mp4)', '视频', s, 'video', 'assets/video/', 'video/*');
+    if (key !== 'default') {
+      var rn = el('div', 'fileline', b); var ti = el('input', '', rn); ti.type = 'text'; ti.value = key; ti.title = 'scene name 场景名称';
+      btn(rn, 'Rename', '改名', 'sm', function () { renameScene(key, ti.value.trim()); });
+      btn(rn, 'Delete scene', '删除', 'sm danger', function () {
+        ask('Delete scene “' + key + '”? Cards using it will switch to “default”. 删除场景？使用它的卡片会改用 default。', 'Yes, delete 删除', function () {
+          S.cards.forEach(function (c) { if (c.scene === key) c.scene = 'default'; }); delete S.scenes[key]; renderScenes(); renderForm(); changed();
+        });
+      });
+    }
+  });
+  var add = el('div', 'fileline', paneScenes); var ni = el('input', '', add); ni.type = 'text'; ni.placeholder = 'new scene name, e.g. snow 新场景名称';
+  btn(add, '＋ Add a scene', '新场景', 'primary', function () {
+    var k = ni.value.trim(); if (!validKey(k)) return; S.scenes[k] = { video: '', colors: ['#c98a35', '#6e3414'] }; renderScenes(); renderForm(); changed();
+  });
+  el('div', 'hint', paneScenes, 'Names: letters, numbers, - and _ only. 名称只能用字母、数字、- 和 _。');
+}
+function validKey(k) { return /^[A-Za-z0-9_-]+$/.test(k) && !S.scenes[k]; }
+function renameScene(old, nu) {
+  if (!validKey(nu)) { setStatus('That name is empty, taken, or has odd characters. 名称不可用'); return; }
+  var ns = {}; Object.keys(S.scenes).forEach(function (k) { ns[k === old ? nu : k] = S.scenes[k]; }); S.scenes = ns;
+  S.cards.forEach(function (c) { if (c.scene === old) c.scene = nu; }); renderScenes(); renderForm(); changed();
+}
+
+/* ===================== LEFT: settings tab ===================== */
+var paneSet = $('#p-settings');
+function renderSettings() {
+  var c = S.config, P = paneSet; P.innerHTML = '';
+  el('h3', '', P, 'Opening 开场');
+  field(P, 'Show the black opening screen', '显示黑屏开场', 'check', c.opening, 'enabled');
+  field(P, 'Opening line (English)', '开场文字（英文）', 'text', c.opening, 'text');
+  field(P, 'Opening line (Chinese)', '开场文字（中文）', 'text', c.opening, 'textZh');
+  field(P, 'Small hint at the bottom', '底部提示', 'text', c.opening, 'hint');
+
+  el('h3', '', P, 'Camera 镜头');
+  field(P, 'Zoom on an opened card (1 = whole board)', '放大倍数', 'range', c, 'zoom', { min: 1, max: 4, step: 0.1, after: function (v, i) { zl.textContent = ' ' + v; } });
+  var zl = el('span', 'hint', P, ' ' + c.zoom);
+  field(P, 'Right arrow on the last card goes back to the first', '最后一张后回到第一张', 'check', c, 'wrap');
+  field(P, 'Yarn slack (0 = tight, 1 = loose)', '毛线松紧（0 = 拉紧，1 = 松）', 'range', c, 'yarnSlack', { min: 0, max: 1, step: 0.05, after: function (v) { yl.textContent = ' ' + v; } });
+  var yl = el('span', 'hint', P, ' ' + c.yarnSlack);
+  var sz = el('div', 'row2', P);
+  field(sz, 'Card width', '卡片宽度', 'num', c, 'cardW', { min: 120, max: 600, step: 10 });
+  field(sz, 'Card height', '卡片高度', 'num', c, 'cardH', { min: 90, max: 500, step: 10 });
+
+  el('h3', '', P, 'Board picture 画板图片');
+  el('div', 'hint', P, 'Your Canva board, 1920×1080 PNG/JPG. Empty = built-in wood and cork. 留空 = 自带木板软木。');
+  fileField(P, 'Board image', '画板图片', c, 'boardImage', 'assets/board/', 'image/*', { nullable: true });
+
+  el('h3', '', P, 'Sound 声音');
+  field(P, 'Start the ambient sound after the opening', '开场后自动播放环境音', 'check', c, 'ambientOnStart');
+  fileField(P, 'Ambient sound — dry (sunny)', '环境音 · 干', c.ambient, 'dry', 'assets/audio/', 'audio/*', { nullable: true });
+  fileField(P, 'Ambient sound — wet (rainy)', '环境音 · 湿', c.ambient, 'wet', 'assets/audio/', 'audio/*', { nullable: true });
+
+  el('h3', '', P, 'Easter eggs 彩蛋');
+  el('div', 'hint', P, 'Drag them on the board in “Arrange” mode on the right. 在右边“摆放”模式下拖动。');
+  [['headphones', 'Headphones (ambient on/off)', '耳机', 270, 905], ['leaf', 'Leaf (dry / wet)', '叶子', 1650, 900]].forEach(function (d) {
+    var key = d[0], wrap = el('div', '', P);
+    var f = label(wrap, d[1], d[2]); f.classList.add('chk'); var cb = el('input', '', f); cb.type = 'checkbox'; cb.checked = !!c.props[key]; f.insertBefore(cb, f.firstChild);
+    cb.addEventListener('change', function () { c.props[key] = cb.checked ? (c.props[key] || { x: d[3], y: d[4] }) : null; changed(); });
+  });
+  field(P, 'Falling leaves while a scene has no video', '没有视频时飘落叶', 'check', c, 'fallbackLeaves');
+
+  el('h3', '', P, 'Questions (tags on cards) 问题标签');
+  var pl = el('div', '', P);
+  function renderPrompts() {
+    pl.innerHTML = '';
+    Object.keys(S.prompts).forEach(function (k) {
+      var row = el('div', 'sub', pl); row.style.gridTemplateColumns = '40px 1fr 28px';
+      el('span', '', row, k);
+      var t = el('input', '', row); t.type = 'text'; t.value = S.prompts[k];
+      t.addEventListener('input', function () { S.prompts[k] = t.value; changed(); });
+      t.addEventListener('change', function () { renderForm(); });
+      btn(row, '✕', '', 'sm ghost', function () {
+        if (S.cards.some(function (x) { return String(x.prompt) === k; })) { setStatus('Some cards still use question ' + k + '. 还有卡片在使用这个问题'); return; }
+        delete S.prompts[k]; renderPrompts(); renderForm(); changed();
+      });
+    });
+    btn(pl, '＋ Add a question', '加一个问题', 'sm', function () {
+      var n = 1; while (S.prompts[n]) n++; S.prompts[n] = 'New question'; renderPrompts(); renderForm(); changed();
+    });
+  }
+  renderPrompts();
+}
+
+/* ===================== tabs ===================== */
+document.querySelectorAll('.tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.dataset.tab); });
+    if (b.dataset.tab === 'cards') renderForm(); if (b.dataset.tab === 'scenes') renderScenes();
+  });
+});
+
+/* ===================== RIGHT: preview + arrange overlay ===================== */
+var ifr = $('#ifr'), ovl = $('#ovl'), pvwrap = $('#pvwrap');
+var BODY = '<div id="stage"><div id="bg"></div><canvas id="leaves" width="1920" height="1080"></canvas><div id="camera"><div id="board"></div>' +
+  '<svg id="yarn" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div id="cards"></div>' +
+  '<svg id="pins" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div id="props"></div></div>' +
+  '<div id="subtitle"></div><div id="hud"></div><div id="intro"><div id="introHint">Click or press any key to begin</div><div id="introText"></div></div></div>';
+// ^ keep in step with the markup in index.html
+var introNext = false;
+function previewHtml() {
+  var d = clean(), sub = function (p) { return p && blobs[p] ? blobs[p] : p; };
+  d.config.boardImage = sub(d.config.boardImage); d.config.ambient.dry = sub(d.config.ambient.dry); d.config.ambient.wet = sub(d.config.ambient.wet);
+  Object.keys(d.scenes).forEach(function (k) { if (d.scenes[k].video) d.scenes[k].video = sub(d.scenes[k].video); });
+  d.cards.forEach(function (c) { if (c.photo) c.photo = sub(c.photo); if (c.audio) c.audio = sub(c.audio); });
+  var stubs = $('#pvSound').checked ? '' : '<script>window.AudioContext=window.webkitAudioContext=undefined;window.Audio=function(){var a=document.createElement("audio");a.play=function(){return Promise.resolve()};return a};<\/script>';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="css/style.css"><style>#hud{display:none!important}</style></head><body>' + BODY + stubs +
+    '<script>window.LIA=' + JSON.stringify(d).replace(/</g, '\\u003c') + ';<\/script><script src="js/app.js"><\/script></body></html>';
+}
+function rebuildPreview(explicit) {
+  clearTimeout(tPrev);
+  if (mode === 'play' && explicit !== true) { try { focus = ifr.contentWindow.LIA_API.state().sel || null; } catch (e) {} }
+  var showIntro = introNext; introNext = false;
+  ifr.onload = function () {
+    try { var api = ifr.contentWindow.LIA_API; if (!api) return; if (!showIntro) { api.skipIntro(); if (focus && byId(focus)) api.select(focus); } } catch (e) { console.warn(e); }
+  };
+  ifr.srcdoc = previewHtml();
+}
+function fitPreview() {
+  var r = $('#right'), top = pvwrap.getBoundingClientRect().top - r.getBoundingClientRect().top + r.scrollTop;
+  var w = Math.max(480, Math.min(r.clientWidth - 28, (r.clientHeight - top - 14) * 16 / 9)), h = w * 9 / 16;
+  sc = w / 1920; pvwrap.style.width = w + 'px'; pvwrap.style.height = h + 'px';
+  ifr.style.transform = ovl.style.transform = 'scale(' + sc + ')';
+}
+addEventListener('resize', fitPreview);
+
+function setMode(m) {
+  mode = m; $('#mArrange').classList.toggle('on', m === 'arrange'); $('#mPlay').classList.toggle('on', m === 'play');
+  ovl.style.display = m === 'arrange' ? '' : 'none';
+  if (m === 'arrange') { focus = null; clearTimeout(tPrev); rebuildPreview(); }
+  $('#pvHint').textContent = m === 'arrange' ? 'Drag a card (or the headphones / leaf) to move it. 拖动卡片或彩蛋来移动位置。' : 'This is the real page. Click cards, press Left/Right. 这是真实页面，可以点击卡片、按左右键。';
+}
+$('#mArrange').addEventListener('click', function () { setMode('arrange'); });
+$('#mPlay').addEventListener('click', function () { setMode('play'); });
+$('#pvCard').addEventListener('click', function () { focus = selId; setMode('play'); rebuildPreview(true); });
+$('#pvOver').addEventListener('click', function () { focus = null; rebuildPreview(true); });
+$('#pvIntro').addEventListener('click', function () { focus = null; introNext = true; setMode('play'); rebuildPreview(true); });
+$('#pvSound').addEventListener('change', function () { rebuildPreview(); });
+
+function renderOverlay() {
+  ovl.innerHTML = ''; if (!S) return;
+  var CW = S.config.cardW, CH = S.config.cardH;
+  S.cards.forEach(function (c) {
+    var b = el('div', 'box' + (c.id === selId ? ' sel' : ''), ovl, c.who || c.id);
+    b.style.cssText += ';left:' + (c.x - CW / 2) + 'px;top:' + (c.y - CH / 2) + 'px;width:' + CW + 'px;height:' + CH + 'px;transform:rotate(' + c.rot + 'deg)';
+    drag(b, c, function () { if (selId !== c.id) { selId = c.id; renderList(); if ($('#p-cards').classList.contains('on')) renderForm(); b.parentNode && [].forEach.call(ovl.children, function (x) { x.classList.toggle('sel', x === b); }); } },
+      function (x, y) { b.style.left = (x - CW / 2) + 'px'; b.style.top = (y - CH / 2) + 'px'; if (ui.x && c.id === selId) { ui.x.value = Math.round(x); ui.y.value = Math.round(y); } });
+  });
+  [['headphones', '🎧'], ['leaf', '🍂']].forEach(function (d) {
+    var p = S.config.props[d[0]]; if (!p) return;
+    var b = el('div', 'box prop', ovl, d[1]); b.style.left = (p.x - 60) + 'px'; b.style.top = (p.y - 60) + 'px';
+    drag(b, p, null, function (x, y) { b.style.left = (x - 60) + 'px'; b.style.top = (y - 60) + 'px'; });
+  });
+}
+function drag(node, obj, onStart, onMove) {
+  node.addEventListener('pointerdown', function (e) {
+    e.preventDefault(); node.setPointerCapture(e.pointerId); if (onStart) onStart();
+    var sx = e.clientX, sy = e.clientY, ox = obj.x, oy = obj.y, moved = false;
+    function mv(ev) {
+      var nx = Math.max(0, Math.min(1920, Math.round((ox + (ev.clientX - sx) / sc) / 5) * 5)), ny = Math.max(0, Math.min(1080, Math.round((oy + (ev.clientY - sy) / sc) / 5) * 5));
+      if (nx !== obj.x || ny !== obj.y) { moved = true; obj.x = nx; obj.y = ny; onMove(nx, ny); }
+    }
+    function up() { node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); node.removeEventListener('pointercancel', up); if (moved) changed(); }
+    node.addEventListener('pointermove', mv); node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
+  });
+}
+
+/* ===================== save / open ===================== */
+function download(text) {
+  var a = el('a', '', document.body); a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript;charset=utf-8' })); a.download = 'cards.js'; a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+$('#save').addEventListener('click', function () {
+  pushHist();
+  var text = serialize();
+  modal(function (b) {
+    el('h2', '', b, 'Save your changes 保存');
+    var ol = el('ol', '', b), li = el('li', '', ol);
+    li.appendChild(document.createTextNode('Click the button to download '));
+    el('code', '', li, 'cards.js'); li.appendChild(document.createTextNode('. 点按钮下载文件。'));
+    var r = el('div', 'btns', li);
+    btn(r, '⬇ Download cards.js', '下载', 'primary', function () { download(text); dirty = false; setStatus('Downloaded cards.js ✓ — now move it into the data folder 已下载，请放进 data 文件夹'); });
+    var l2 = el('li', '', ol); l2.appendChild(document.createTextNode('Drag the downloaded '));
+    el('code', '', l2, 'cards.js'); l2.appendChild(document.createTextNode(' (look in your Downloads folder) into the '));
+    el('code', '', l2, 'data'); l2.appendChild(document.createTextNode(' folder inside landing-in-autumn, and choose “Replace”. 把下载的文件拖进 data 文件夹，选择“替换”。'));
+    var files = {}; allPaths().forEach(function (p) { if (pending[p]) files[p] = 1; });
+    var keys = Object.keys(files);
+    if (keys.length) {
+      var l3 = el('li', '', ol); l3.appendChild(document.createTextNode('Copy the files you chose into the folders below (they are not copied automatically). 把你选的文件复制到下面的文件夹：'));
+      var ul = el('ul', '', l3); keys.forEach(function (p) { var q = el('li', '', ul); el('code', '', q, pending[p]); q.appendChild(document.createTextNode('  →  ' + p.replace(/[^/]*$/, ''))); });
+    }
+    var l4 = el('li', '', ol); l4.appendChild(document.createTextNode('Open index.html to check. Keep a copy of your old cards.js first if you like. 打开 index.html 检查。'));
+    if (window.showSaveFilePicker) {
+      el('div', 'hint', b, 'Chrome shortcut: save straight into the data folder instead of downloading.');
+      var r2 = el('div', 'btns', b);
+      btn(r2, 'Save straight into data/cards.js…', '直接保存到文件', '', function () {
+        showSaveFilePicker({ suggestedName: 'cards.js', types: [{ description: 'JavaScript', accept: { 'text/javascript': ['.js'] } }] })
+          .then(function (h) { return h.createWritable().then(function (w) { return w.write(text).then(function () { return w.close(); }); }); })
+          .then(function () { dirty = false; setStatus('Saved ✓ 已保存'); closeModal(); })
+          .catch(function (e) { if (e && e.name !== 'AbortError') setStatus('Could not save directly: ' + e.message + ' — use the download button 请用下载按钮'); });
+      });
+    }
+    var r3 = el('div', 'btns', b); btn(r3, 'Close', '关闭', '', closeModal);
+  });
+});
+$('#openfile').addEventListener('click', function () { $('#openinput').click(); });
+$('#openinput').addEventListener('change', function () {
+  var f = this.files[0]; if (!f) return; var rd = new FileReader();
+  rd.onload = function () {
+    try { var fake = {}; new Function('window', rd.result)(fake); if (!fake.LIA) throw new Error('no data found'); loadData(fake.LIA, true); setStatus('Opened ' + f.name + ' ✓'); }
+    catch (e) { setStatus('That file could not be read: ' + e.message + ' 无法读取这个文件'); }
+  };
+  rd.readAsText(f); this.value = '';
+});
+
+/* ===================== start ===================== */
+function renderAll() { renderCards(); renderScenes(); renderSettings(); renderOverlay(); }
+function loadData(d, mark) {
+  S = normalize(d); selId = S.cards.length ? S.cards[0].id : null; hist = []; histLast = JSON.stringify(clean());
+  renderAll(); fitPreview(); rebuildPreview(); if (mark) { dirty = true; changed(); }
+}
+function init() {
+  var src = window.LIA, ok = !!(src && src.cards);
+  loadData(ok ? src : { config: {}, scenes: {}, prompts: { 1: 'Question 1' }, cards: [] });
+  dirty = false; setMode('arrange'); setStatus();
+  if (!ok) setStatus('Could not read data/cards.js — starting empty. 没有读到 data/cards.js');
+  try {
+    var dr = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (dr && dr.data && JSON.stringify(dr.data) !== JSON.stringify(clean())) {
+      var bn = $('#banner'); bn.classList.remove('hidden'); bn.textContent = 'You have unsaved work from ' + new Date(dr.t).toLocaleString() + '. 有上次没保存的修改。 ';
+      btn(bn, 'Restore', '恢复', 'sm primary', function () { loadData(dr.data, true); bn.classList.add('hidden'); });
+      btn(bn, 'Discard', '放弃', 'sm', function () { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} bn.classList.add('hidden'); });
+    }
+  } catch (e) {}
+  setTimeout(fitPreview, 50);
+}
+window.LIA_EDIT = { state: function () { return S; }, serialize: serialize };   // for testing
+init();
+})();
+</script>
+</body>
+</html>

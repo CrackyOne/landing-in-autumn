@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit "Landing in Autumn" 编辑</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.4 "Segoe UI","Microsoft YaHei",Arial,sans-serif;background:#f4ecdf;color:#3a2a1a;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#5a3418;color:#fbefd8;flex-wrap:wrap}
+header h1{font-size:18px;margin:0 auto 0 0;font-weight:600}
+header .status{font-size:13px;opacity:.85}
+main{flex:1;display:flex;min-height:0}
+#left{width:560px;max-width:48%;display:flex;flex-direction:column;border-right:1px solid #d8c7aa;background:#fbf6ec}
+#right{flex:1;overflow:auto;padding:10px 14px;min-width:0}
+.tabs{display:flex;border-bottom:2px solid #d8c7aa;background:#efe3cd}
+.tabs button{flex:1;padding:10px 6px;border:0;background:none;font:inherit;font-weight:600;cursor:pointer;color:#6b4a2a;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:#a0481a;border-bottom-color:#c4622b;background:#fbf6ec}
+.pane{display:none;overflow:auto;padding:12px 14px;flex:1}
+.pane.on{display:block}
+.btn{font:inherit;border:1px solid #b99a6c;background:#fff;color:#4a2f14;border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn:hover{background:#fff4de}
+.btn.primary{background:#c4622b;border-color:#a0481a;color:#fff;font-weight:600}
+.btn.primary:hover{background:#d4723b}
+.btn.sm{padding:3px 8px;font-size:13px}
+.btn.ghost{background:transparent}
+.btn.danger{color:#a02020;border-color:#cf8a8a}
+header .btn{border-color:#8a6a40}
+.zh{color:#8a6a40;font-size:.88em;margin-left:5px;font-weight:400}
+header .zh{color:#e8cfa5}
+h3{margin:18px 0 6px;font-size:15px;color:#7a3a14;border-bottom:1px solid #e1d2b6;padding-bottom:3px}
+h3:first-child{margin-top:2px}
+.f{display:block;margin:7px 0}
+.f .lbl{display:block;font-weight:600;font-size:13px;margin-bottom:2px}
+.f input[type=text],.f input[type=number],.f select,.f textarea{width:100%;font:inherit;padding:5px 7px;border:1px solid #cdb994;border-radius:5px;background:#fff}
+.f textarea{resize:vertical}
+.f.chk{display:flex;align-items:center;gap:8px}
+.f.chk .lbl{margin:0}
+.f input[type=color]{width:56px;height:30px;padding:0;border:1px solid #cdb994;border-radius:5px;background:#fff}
+.f input[type=range]{width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stylegal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.stylebtn{border:2px solid #e3d3b8;border-radius:8px;background:#fffaf0;padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;text-align:center;font:inherit;color:#3a2a1a}
+.stylebtn:hover{border-color:#c98a4a}
+.stylebtn img{width:100%;display:block;background:#c98a4a}
+.stylebtn span.nm{font-size:12px;font-weight:600;padding:4px 3px 5px;line-height:1.25}
+.stylebtn span.nm .zh{display:block;font-weight:400;font-size:11px;opacity:.8}
+.stylebtn.on{border-color:#b5541c;box-shadow:0 0 0 2px rgba(181,84,28,.28);background:#fff1da}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.hint{font-size:12.5px;color:#8a7358;margin:2px 0 4px}
+.fileline{display:flex;gap:5px}
+.fileline input{flex:1}
+.thumb{max-height:90px;max-width:100%;border:1px solid #cdb994;border-radius:4px;margin-top:4px;display:block}
+.note{font-size:12.5px;margin-top:3px}
+.note.bad{color:#a02020}
+.note.ok{color:#2c6a3a}
+audio{width:100%;margin-top:4px;height:32px}
+.list{border:1px solid #d8c7aa;border-radius:6px;background:#fff;margin-bottom:8px}
+.item{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid #eee3cd;cursor:pointer}
+.item:last-child{border-bottom:0}
+.item.sel{background:#ffe9c4}
+.item .num{width:22px;color:#a08a68;font-size:13px;text-align:right}
+.item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .nm small{color:#8a7358}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.3)}
+.sub{display:grid;grid-template-columns:70px 1fr 28px;gap:6px;margin-bottom:5px}
+.sub input{font:inherit;padding:4px 6px;border:1px solid #cdb994;border-radius:5px;min-width:0}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px}
+.links label{display:flex;align-items:center;gap:5px;font-size:14px}
+.block{border:1px solid #d8c7aa;border-radius:8px;background:#fff;padding:9px 11px;margin-bottom:10px}
+.block .sw{height:16px;border-radius:4px;margin:4px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+/* preview */
+.pvbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.seg{display:inline-flex}
+.seg button{border-radius:0}
+.seg button:first-child{border-radius:6px 0 0 6px}
+.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg button.on{background:#c4622b;color:#fff;border-color:#a0481a}
+.seg button.on .zh,.btn.primary .zh{color:#fff0d8}
+#pvwrap{position:relative;background:#000;overflow:hidden;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#ifr{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:#000}
+#ovl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ovl .box{position:absolute;border:3px dashed rgba(255,255,255,.9);background:rgba(255,255,255,.14);color:#fff;font:600 28px "Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;cursor:grab;text-shadow:0 1px 4px #000;user-select:none;touch-action:none;border-radius:6px}
+#ovl .box.sel{border-color:#ffd24a;background:rgba(255,210,74,.28);border-style:solid}
+#ovl .box.prop{border-radius:50%;width:120px;height:120px;font-size:44px}
+#ovl .box:active{cursor:grabbing}
+.banner{background:#fff3cd;border-bottom:1px solid #e6cf85;padding:7px 14px;display:flex;gap:10px;align-items:center}
+.modalbg{position:fixed;inset:0;background:rgba(40,25,10,.55);display:flex;align-items:center;justify-content:center;z-index:99}
+.modal{background:#fffaf0;border-radius:10px;padding:18px 22px;max-width:640px;width:92%;max-height:90vh;overflow:auto;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.modal h2{margin:0 0 10px;font-size:19px;color:#7a3a14}
+.modal ol{padding-left:20px}
+.modal li{margin:7px 0}
+code{background:#f0e4cc;padding:1px 5px;border-radius:3px;font-size:13px}
+.hidden{display:none!important}
+/* frame swatches, decoration gallery */
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+.framebtn{border:2px solid #e3d3b8;border-radius:8px;background:#fffaf0;padding:5px 4px 4px;cursor:pointer;font:inherit;font-size:12px;line-height:1.2;color:#3a2a1a;display:flex;flex-direction:column;align-items:center;gap:3px}
+.framebtn:hover{border-color:#c98a4a}
+.framebtn.on{border-color:#b5541c;box-shadow:0 0 0 2px rgba(181,84,28,.28);background:#fff1da}
+.framebtn .sw{width:100%;height:22px;border-radius:4px;border:5px solid var(--c,#b98a55);background:#c9874a;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.framebtn .sw.none{border:2px dashed #a08060;background:#c9874a}
+.framebtn .sw.custom{border-image:linear-gradient(90deg,#c8352b,#e9b532,#5e8b3a,#2f6f9a,#8e44ad) 5}
+.framebtn .zh{display:block;margin:0;font-size:10.5px}
+.valline{display:flex;align-items:center;gap:8px}
+.valline input[type=range]{flex:1}
+.valline .v{min-width:46px;text-align:right;font-variant-numeric:tabular-nums;color:#7a3a14;font-weight:600}
+.decgal{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:4px 0 10px}
+.decbtn{border:1px solid #e3d3b8;border-radius:7px;background:#c98d58 radial-gradient(circle at 30% 25%,#d9a06a,#b77a45);padding:4px;cursor:pointer;height:74px;display:flex;align-items:center;justify-content:center;position:relative}
+.decbtn:hover{border-color:#7a3a14;box-shadow:0 0 0 2px rgba(181,84,28,.3)}
+.decbtn .th{width:58px;height:58px;display:flex;align-items:center;justify-content:center}
+.decbtn .th>div{position:relative}
+.decbtn svg,.decbtn img{width:100%;height:100%;display:block;overflow:visible}
+.decbtn .k-sticker{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.decbtn .k-object,.decbtn .k-photo,.decbtn .k-paper{filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+.decbtn .k-ink{mix-blend-mode:multiply}
+.declist .item .nm{font-size:13.5px}
+.decsel{border:2px solid #e6b878;background:#fff8ea}
+#ovl .box.dec{border:2px dashed transparent;background:transparent;border-radius:3px;font-size:0;cursor:move}
+#ovl.decmode .box.dec{border-color:rgba(255,255,255,.6)}
+#ovl .box.dec:hover{border-color:rgba(255,255,255,.95);background:rgba(255,255,255,.08)}
+#ovl .box.dec.sel{border:3px solid #ffd24a;background:rgba(255,210,74,.12)}
+#ovl.decmode .box:not(.dec){pointer-events:none;opacity:.35}
+#ovl svg.lines{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+#ovl path.ln{fill:none;stroke:rgba(255,255,255,0);stroke-width:22;stroke-linecap:round;pointer-events:stroke;cursor:move}
+#ovl.decmode path.ln{stroke:rgba(255,255,255,.22)}
+#ovl path.ln:hover{stroke:rgba(255,255,255,.4)}
+#ovl path.ln.sel{stroke:rgba(255,210,74,.45)}
+#ovl .box.dec.end{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:crosshair}
+#ovl.decmode .box.dec.end{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.15)}
+#ovl .box.dec.end.sel{border:3px solid #ffd24a;background:rgba(255,210,74,.35)}
+#ovl .box.prop.eb{border-radius:40px 40px 10px 10px;font-size:40px;align-items:flex-start;padding-top:30px;box-sizing:border-box}
+@media (max-width:1000px){main{flex-direction:column;overflow:auto}#left{width:100%;max-width:none;height:70vh;flex:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Landing in Autumn — edit mode <span class="zh">编辑模式</span></h1>
+  <span class="status" id="status"></span>
+  <button class="btn sm" id="undo" title="Ctrl+Z">↶ Undo<span class="zh">撤销</span></button>
+  <button class="btn sm" id="openfile">Open a cards.js…<span class="zh">打开文件</span></button>
+  <input type="file" id="openinput" accept=".js" hidden>
+  <button class="btn primary" id="save">💾 Save cards.js<span class="zh">保存</span></button>
+</header>
+<div id="banner" class="banner hidden"></div>
+<main>
+  <section id="left">
+    <div class="tabs">
+      <button data-tab="cards" class="on">Cards<span class="zh">卡片</span></button>
+      <button data-tab="decor">Decorations<span class="zh">装饰</span></button>
+      <button data-tab="scenes">Backgrounds<span class="zh">背景场景</span></button>
+      <button data-tab="settings">Settings<span class="zh">设置</span></button>
+    </div>
+    <div class="pane on" id="p-cards"></div>
+    <div class="pane" id="p-decor"></div>
+    <div class="pane" id="p-scenes"></div>
+    <div class="pane" id="p-settings"></div>
+  </section>
+  <section id="right">
+    <div class="pvbar">
+      <span class="seg"><button class="btn sm on" id="mArrange">Arrange<span class="zh">摆放</span></button><button class="btn sm" id="mPlay">Play<span class="zh">试玩</span></button></span>
+      <button class="btn sm" id="pvCard">▶ Show selected card<span class="zh">看这张卡</span></button>
+      <button class="btn sm" id="pvOver">Overview<span class="zh">总览</span></button>
+      <button class="btn sm" id="pvIntro">Opening<span class="zh">开场</span></button>
+      <label style="font-size:13px"><input type="checkbox" id="pvSound"> Sound<span class="zh">声音</span></label>
+    </div>
+    <div class="hint" id="pvHint"></div>
+    <div id="pvwrap"><iframe id="ifr" title="preview"></iframe><div id="ovl"></div></div>
+  </section>
+</main>
+<div id="modal" class="modalbg hidden"><div class="modal" id="modalBody"></div></div>
+
+<!-- Loads the current data. If this fails the editor starts empty. -->
+<script src="data/cards.js"></script>
+<script src="js/styles.js"></script>
+<script src="js/decor.js"></script>
+<script>
+(function () {
+'use strict';
+/* ===================== helpers ===================== */
+function $(s, p) { return (p || document).querySelector(s); }
+function el(tag, cls, parent, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); if (text != null) e.textContent = text; return e; }
+function zh(parent, t) { if (t) el('span', 'zh', parent, t); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function btn(parent, en, zhText, cls, fn) { var b = el('button', 'btn ' + (cls || ''), parent, en); zh(b, zhText); if (fn) b.addEventListener('click', fn); return b; }
+function styleDef(id) { var L = window.LIA_STYLES || []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return L[0] || { id: 'classic', w: 1, h: 1 }; }
+var PIN_COLORS = ['#c0392b', '#2e86ab', '#e0a526', '#3d8b5a', '#8e44ad', '#d35400', '#16a085'];
+var DRAFT_KEY = 'lia-edit-draft:' + location.pathname;
+
+/* ===================== state ===================== */
+var S, selId = null, blobs = {}, pending = {}, dirty = false, focus = null, mode = 'arrange', sc = 0.3, ui = {}, hist = [], histLast = '';
+
+function normalize(d) {
+  d = clone(d || {});
+  var c = d.config = d.config || {};
+  c.opening = Object.assign({ enabled: true, text: '', textZh: '', hint: 'Click or press any key to begin' }, c.opening || {});
+  if (typeof c.zoom !== 'number') c.zoom = 2.5;
+  c.wrap = !!c.wrap; c.yarnSlack = (typeof c.yarnSlack === 'number' && c.yarnSlack >= 0) ? c.yarnSlack : 0; c.cardW = c.cardW || 280; c.cardH = c.cardH || 210;
+  if (!c.boardImage) c.boardImage = null;
+  c.textures = Object.assign({ cork: null, corkScale: 0, wood: null, paper: null }, c.textures || {});
+  // board look: older files have no `frame`; pick the preset that matches their wood photo
+  if (!c.frame) c.frame = { style: /wood\.jpg$/.test(c.textures.wood || '') ? 'walnut' : 'oak' };
+  c.frame = Object.assign({ style: 'oak', color: '#8a5a3a', finish: 'paint', width: 46 }, c.frame);
+  if (!frameDef(c.frame.style)) c.frame.style = 'oak';
+  c.cardScale = +c.cardScale > 0 ? +c.cardScale : 1;
+  c.wear = typeof c.wear === 'number' ? c.wear : 0.5;
+  c.light = ({ lamp: 1, window: 1, even: 1 })[c.light] ? c.light : 'lamp';
+  c.fallbackLeaves = c.fallbackLeaves !== false; c.ambientOnStart = false; // nothing plays until a corner leaf is clicked
+  var oldAmb = c.ambient || {};
+  c.props = Object.assign({ earbuds: null, headphones: null, leafHappy: null, leafSad: null }, c.props || {});
+  if (c.props.earbuds) c.props.earbuds = { x: +c.props.earbuds.x || 268, y: +c.props.earbuds.y || 505, size: +c.props.earbuds.size || 110 };
+  c.ambientVolume = Math.max(.2, Math.min(1.6, +c.ambientVolume || 1));
+  // older files had one changing leaf + ambient dry/wet files: carry those over to the two leaves
+  if (c.props.leaf && !c.props.leafHappy) c.props.leafHappy = { x: 1590, y: 905, sound: oldAmb.dry || null };
+  if (c.props.leaf && !c.props.leafSad) c.props.leafSad = { x: 1695, y: 915, sound: oldAmb.wet || null };
+  delete c.props.leaf; delete c.ambient;
+  ['leafHappy', 'leafSad'].forEach(function (k) { if (c.props[k]) c.props[k].sound = c.props[k].sound || null; });
+  ['headphones', 'leafHappy', 'leafSad'].forEach(function (k) { if (c.props[k]) { c.props[k].image = c.props[k].image || null; c.props[k].size = +c.props[k].size || 120; } });
+  d.scenes = d.scenes || {};
+  if (!d.scenes['default']) d.scenes['default'] = { colors: ['#c98a35', '#6e3414'] };
+  Object.keys(d.scenes).forEach(function (k) { var s = d.scenes[k]; s.video = s.video || ''; s.colors = (s.colors || []).concat(['#a0602a', '#40201a']).slice(0, 2); });
+  d.prompts = d.prompts || {};
+  var cards = (d.cards || []).map(function (k) {
+    k.who = k.who || ''; k.lang = k.lang || ''; k.style = styleDef(k.style).id; k.x = k.x || 960; k.y = k.y || 540; k.rot = k.rot || 0;
+    k.scene = k.scene || 'default'; k.photo = k.photo || ''; k.caption = k.caption || ''; k.audio = k.audio || '';
+    k.duration = k.duration || 12; k.subs = k.subs || []; k.original = k.original || ''; k.zh = k.zh || ''; k.links = k.links || []; k.size = +k.size > 0 ? +k.size : 1;
+    if (!k.pin) k.pin = PIN_COLORS[0];
+    return k;
+  });
+  // route order: `order` first, then any card that was not in it
+  var by = {}; cards.forEach(function (k) { by[k.id] = k; });
+  var out = [], seen = {};
+  (d.order || []).forEach(function (id) { if (by[id] && !seen[id]) { out.push(by[id]); seen[id] = 1; } });
+  cards.forEach(function (k) { if (!seen[k.id]) out.push(k); });
+  d.cards = out; delete d.order;
+  d.decor = (d.decor || []).filter(function (o) { return o && o.type; }).map(function (o) {
+    var it = decDef(o.type);
+    var r = { type: o.type, x: +o.x || 960, y: +o.y || 540, size: +o.size || (it ? it.size : 80), rot: +o.rot || 0, flip: !!o.flip, layer: o.layer === 'over' ? 'over' : 'under', text: o.text, color: o.color };
+    if (it && it.kind === 'hang' && !o.layer) r.layer = 'over';
+    if (it && it.kind === 'line') { r.x2 = o.x2 == null ? r.x + 300 : +o.x2; r.y2 = o.y2 == null ? r.y : +o.y2; r.sag = o.sag == null ? 20 : +o.sag; }
+    return r;
+  });
+  return d;
+}
+function frameDef(id) { var L = window.LIA_FRAMES || []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+function decDef(type) { return window.LIA_DECOR ? window.LIA_DECOR.byId[type] || null : null; }
+function byId(id) { for (var i = 0; i < S.cards.length; i++) if (S.cards[i].id === id) return S.cards[i]; return null; }
+function curCard() { return byId(selId); }
+
+/* ===================== serialise to cards.js ===================== */
+function clean() {
+  var c = S.config, o = { config: {}, scenes: {}, prompts: {}, order: [], cards: [] };
+  o.config = {
+    opening: { enabled: !!c.opening.enabled, text: c.opening.text, textZh: c.opening.textZh, hint: c.opening.hint },
+    zoom: c.zoom, wrap: !!c.wrap, yarnSlack: c.yarnSlack, cardW: c.cardW, cardH: c.cardH, boardImage: c.boardImage || null,
+    textures: { cork: c.textures.cork || null, corkScale: c.textures.corkScale || 0, wood: c.textures.wood || null, paper: c.textures.paper || null },
+    frame: { style: c.frame.style, color: c.frame.color, finish: c.frame.finish, width: Math.round(c.frame.width) || 46 },
+    cardScale: +(+c.cardScale).toFixed(2), wear: +(+c.wear).toFixed(2), light: c.light,
+    fallbackLeaves: !!c.fallbackLeaves, ambientOnStart: false, ambientVolume: +(+c.ambientVolume || 1).toFixed(1),
+    props: { earbuds: c.props.earbuds ? { x: Math.round(c.props.earbuds.x), y: Math.round(c.props.earbuds.y), size: Math.round(c.props.earbuds.size || 110) } : null,
+      headphones: c.props.headphones ? { x: Math.round(c.props.headphones.x), y: Math.round(c.props.headphones.y), size: Math.round(c.props.headphones.size || 120), hook: c.props.headphones.hook !== false, image: c.props.headphones.image || null } : null,
+      leafHappy: c.props.leafHappy ? { x: Math.round(c.props.leafHappy.x), y: Math.round(c.props.leafHappy.y), size: Math.round(c.props.leafHappy.size || 120), sound: c.props.leafHappy.sound || null, image: c.props.leafHappy.image || null } : null,
+      leafSad: c.props.leafSad ? { x: Math.round(c.props.leafSad.x), y: Math.round(c.props.leafSad.y), size: Math.round(c.props.leafSad.size || 120), sound: c.props.leafSad.sound || null, image: c.props.leafSad.image || null } : null }
+  };
+  Object.keys(S.scenes).forEach(function (k) { var s = S.scenes[k], r = {}; if (s.video) r.video = s.video; r.colors = s.colors.slice(); o.scenes[k] = r; });
+  Object.keys(S.prompts).forEach(function (k) { o.prompts[k] = S.prompts[k]; });
+  S.cards.forEach(function (k) {
+    o.order.push(k.id);
+    var r = { id: k.id, who: k.who, lang: k.lang, prompt: k.prompt, x: Math.round(k.x), y: Math.round(k.y), rot: k.rot, pin: k.pin, style: k.style || 'classic', scene: k.scene };
+    if (k.size && Math.abs(k.size - 1) > 0.001) r.size = +(+k.size).toFixed(2);
+    if (k.photo) r.photo = k.photo; if (k.caption) r.caption = k.caption; if (k.audio) r.audio = k.audio;
+    r.duration = k.duration;
+    r.subs = k.subs.filter(function (s) { return s.zh !== '' || s.t !== ''; }).map(function (s) { return { t: Number(s.t) || 0, zh: s.zh }; });
+    r.original = k.original; r.zh = k.zh; r.links = k.links.filter(function (id) { return byId(id); });
+    o.cards.push(r);
+  });
+  o.decor = S.decor.map(function (d) {
+    var it = decDef(d.type), r = { type: d.type, x: Math.round(d.x), y: Math.round(d.y), size: Math.round(d.size), rot: Math.round(d.rot), layer: d.layer };
+    if (it && it.kind === 'line') { r = { type: d.type, x: Math.round(d.x), y: Math.round(d.y), x2: Math.round(d.x2), y2: Math.round(d.y2), sag: Math.round(d.sag), layer: d.layer }; return r; }
+    if (d.flip) r.flip = true;
+    if (it && it.text !== undefined && d.text != null && d.text !== it.text) r.text = d.text;
+    if (it && it.color && d.color && d.color !== it.color) r.color = d.color;
+    return r;
+  });
+  return o;
+}
+var HEADER = '/* ==========================================================================\n' +
+'   LANDING IN AUTUMN — DATA TABLE\n' +
+'   This file was written by edit.html (edit mode). You can still edit it by hand.\n' +
+'   Everything the page shows lives here.\n' +
+'   Coordinates are in a fixed 1920x1080 "stage". A card\'s (x, y) is its CENTRE.\n' +
+'   Card fields: id, who, lang, prompt, x, y, rot (tilt), pin (colour), style (card look: classic,\n' +
+'   polaroid, airmail, scrap, notebook, index, sticky, tag, ticket, boarding, envelope, film, washi,\n' +
+'   corners, news, graph), scene,\n' +
+'   photo, caption, audio, duration, subs [{t: seconds, zh: "..."}], original, zh,\n' +
+'   links (ids of cards joined by yarn), size (1 = normal). `order` is the Left/Right route.\n' +
+'   config.frame = board frame look; cardScale = size of all cards; wear = how used the board looks;\n' +
+'   light = "lamp", "window" or "even".  `decor` = stickers, leaves, tape, notes, doodles, pins\n' +
+'   (type, x, y, size, rot, flip, layer "under"/"over", text, color). The whole pack is in js/decor.js.\n' +
+'   Strings (line-...): x, y and x2, y2 = the two pinned ends, sag = how far the middle hangs.\n' +
+'   Hanging things (hang-...): x, y = the point they hang from (on a string, or a pin of their own).\n' +
+'   config.props.earbuds = wired earbuds hanging on a string: the ambient sound switch (+ / - on their remote).\n' +
+'   Missing audio/video/image files never break the page.\n' +
+'   ========================================================================== */\n\n';
+function serialize() {
+  var j = JSON.stringify(clean(), null, 2);
+  j = j.replace(/\{\s*"t": ([-\d.]+),\s*"zh": ("(?:[^"\\]|\\.)*")\s*\}/g, '{ "t": $1, "zh": $2 }');
+  j = j.replace(/\[\s*\n\s*("(?:[^"\\\n]|\\.)*"(?:,\s*\n\s*"(?:[^"\\\n]|\\.)*")*)\s*\n\s*\]/g, function (m, g) { return '[ ' + g.replace(/,\s*\n\s*/g, ', ') + ' ]'; });
+  j = j.replace(/\{\s*\n\s*("type": [^{}\[\]]*?)\s*\n\s*\}/g, function (m, g) { return '{ ' + g.replace(/,\s*\n\s*/g, ', ') + ' }'; });
+  return HEADER + 'window.LIA = ' + j + ';\n';
+}
+function allPaths() {
+  var p = [], c = S.config; if (c.boardImage) p.push(c.boardImage); ['cork', 'wood', 'paper'].forEach(function (k) { if (c.textures[k]) p.push(c.textures[k]); }); ['headphones', 'leafHappy', 'leafSad'].forEach(function (k) { if (c.props[k] && c.props[k].image) p.push(c.props[k].image); }); if (c.props.leafHappy && c.props.leafHappy.sound) p.push(c.props.leafHappy.sound); if (c.props.leafSad && c.props.leafSad.sound) p.push(c.props.leafSad.sound);
+  Object.keys(S.scenes).forEach(function (k) { if (S.scenes[k].video) p.push(S.scenes[k].video); });
+  S.cards.forEach(function (k) { if (k.photo) p.push(k.photo); if (k.audio) p.push(k.audio); });
+  return p;
+}
+
+/* ===================== change tracking, draft, undo ===================== */
+var tPrev, tHist, statusEl = $('#status');
+function setStatus(msg) {
+  statusEl.textContent = msg || (dirty ? 'Changes not saved to cards.js yet 还没保存到文件' : 'No changes 没有改动');
+}
+function changed() {
+  dirty = true; setStatus();
+  clearTimeout(tPrev); tPrev = setTimeout(rebuildPreview, 450);
+  clearTimeout(tHist); tHist = setTimeout(pushHist, 500);
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), data: clean() })); } catch (e) {}
+  renderOverlay();
+}
+function pushHist() { var j = JSON.stringify(clean()); if (j !== histLast) { hist.push(histLast); histLast = j; if (hist.length > 100) hist.shift(); } }
+function undo() {
+  pushHist(); if (!hist.length) return;
+  var prev = hist.pop(); if (!prev) return; histLast = prev;
+  S = normalize(JSON.parse(prev)); if (!byId(selId)) selId = S.cards.length ? S.cards[0].id : null;
+  renderAll(); dirty = true; setStatus(); rebuildPreview();
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), data: clean() })); } catch (e) {}
+}
+$('#undo').addEventListener('click', undo);
+addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z') && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); } });
+addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ===================== modal ===================== */
+function modal(build) { var b = $('#modalBody'); b.innerHTML = ''; build(b); $('#modal').classList.remove('hidden'); }
+function closeModal() { $('#modal').classList.add('hidden'); }
+$('#modal').addEventListener('mousedown', function (e) { if (e.target === this) closeModal(); });
+function ask(msg, yes, cb) {
+  modal(function (b) { el('p', '', b, msg); var r = el('div', 'btns', b); btn(r, yes, '', 'danger', function () { closeModal(); cb(); }); btn(r, 'Cancel', '取消', '', closeModal); });
+}
+
+/* ===================== field builders ===================== */
+function label(parent, en, zhText, tag) { var f = el(tag || 'label', 'f', parent); var l = el('span', 'lbl', f, en); zh(l, zhText); return f; }
+function field(parent, en, zhText, kind, obj, key, o) {
+  o = o || {};
+  var f = label(parent, en, zhText), i;
+  if (kind === 'area') { i = el('textarea', '', f); i.rows = o.rows || 3; i.value = obj[key] == null ? '' : obj[key]; }
+  else if (kind === 'select') { i = el('select', '', f); o.options.forEach(function (op) { var x = el('option', '', i, op.label); x.value = op.value; }); i.value = obj[key]; }
+  else {
+    i = el('input', '', f); i.type = { num: 'number', check: 'checkbox', color: 'color', range: 'range', text: 'text' }[kind];
+    if (kind === 'check') { i.checked = !!obj[key]; f.classList.add('chk'); f.insertBefore(i, f.firstChild); } else i.value = obj[key] == null ? '' : obj[key];
+    ['min', 'max', 'step'].forEach(function (a) { if (o[a] != null) i[a] = o[a]; });
+  }
+  i.addEventListener('input', function () {
+    var v;
+    if (kind === 'check') v = i.checked;
+    else if (kind === 'num' || kind === 'range') { v = parseFloat(i.value); if (isNaN(v)) return; }
+    else if (kind === 'select' && o.number) v = Number(i.value);
+    else v = i.value;
+    obj[key] = v; changed(); if (o.after) o.after(v, i);
+  });
+  return i;
+}
+// a slider with its value shown next to it; fmt turns the number into the label
+function slider(parent, en, zhText, obj, key, min, max, step, fmt, after) {
+  var f = label(parent, en, zhText, 'div'), line = el('div', 'valline', f), i = el('input', '', line), v = el('span', 'v', line);
+  i.type = 'range'; i.min = min; i.max = max; i.step = step; i.value = obj[key];
+  function show() { v.textContent = fmt ? fmt(+i.value) : i.value; }
+  i.addEventListener('input', function () { obj[key] = parseFloat(i.value); show(); changed(); if (after) after(obj[key]); });
+  show(); f._input = i; f._show = show; return f;
+}
+function pct(v) { return Math.round(v * 100) + '%'; }
+// text path + "Choose file" button. We cannot copy files for her, so we remember the name and tell her where to put it.
+function fileField(parent, en, zhText, obj, key, folder, accept, o) {
+  o = o || {};
+  var f = label(parent, en, zhText, 'div'), line = el('div', 'fileline', f);
+  var t = el('input', '', line); t.type = 'text'; t.placeholder = folder + 'file-name'; t.value = obj[key] || '';
+  var h = el('input', '', f); h.type = 'file'; h.accept = accept; h.hidden = true;
+  var b = btn(line, 'Choose…', '选择', 'sm', function () { h.click(); });
+  btn(line, '✕', '', 'sm ghost', function () { set(''); });
+  var note = el('div', 'note', f);
+  function show() { var p = obj[key]; note.textContent = ''; note.className = 'note'; if (p && pending[p]) { note.textContent = '→ Remember to copy "' + pending[p] + '" into the ' + folder + ' folder. 记得把文件放进 ' + folder + ' 文件夹'; note.className = 'note ok'; } if (o.show) o.show(p, note); }
+  function set(p) { obj[key] = p || (o.nullable ? null : ''); t.value = p || ''; show(); changed(); if (o.after) o.after(p); }
+  t.addEventListener('input', function () { obj[key] = t.value.trim() || (o.nullable ? null : ''); show(); changed(); if (o.after) o.after(obj[key]); });
+  h.addEventListener('change', function () {
+    var file = h.files[0]; if (!file) return; var p = folder + file.name;
+    blobs[p] = URL.createObjectURL(file); pending[p] = file.name;
+    t.value = p; obj[key] = p; show(); changed();
+    if (o.picked) o.picked(file, p); if (o.after) o.after(p);
+  });
+  show(); f._show = show;
+  return f;
+}
+
+/* ===================== LEFT: cards tab ===================== */
+var paneCards = $('#p-cards');
+function renderCards() {
+  paneCards.innerHTML = ''; ui = {};
+  el('h3', '', paneCards, 'Cards on the board 板上的卡片');
+  el('div', 'hint', paneCards, 'Top to bottom = the order of the Left/Right keys. 从上到下 = 左右键翻卡片的顺序。');
+  ui.list = el('div', 'list', paneCards);
+  var r = el('div', 'btns', paneCards);
+  btn(r, '＋ Add a card', '新卡片', 'primary', addCard);
+  ui.form = el('div', '', paneCards);
+  renderList(); renderForm();
+}
+function renderList() {
+  var L = ui.list; if (!L) return; L.innerHTML = '';
+  if (!S.cards.length) el('div', 'item', L, 'No cards yet. Click “Add a card”. 还没有卡片');
+  S.cards.forEach(function (c, i) {
+    var it = el('div', 'item' + (c.id === selId ? ' sel' : ''), L);
+    el('span', 'num', it, String(i + 1));
+    var d = el('span', 'dot', it); d.style.background = c.pin;
+    var nm = el('span', 'nm', it, c.who || '(no name)'); el('small', '', nm, c.lang ? '  · ' + c.lang : '');
+    var up = btn(it, '↑', '', 'sm ghost', function (e) { e.stopPropagation(); move(i, -1); }); up.title = 'Move up 上移';
+    var dn = btn(it, '↓', '', 'sm ghost', function (e) { e.stopPropagation(); move(i, 1); }); dn.title = 'Move down 下移';
+    it.addEventListener('click', function () { selectCard(c.id); });
+  });
+}
+function selectCard(id) { selId = id; renderList(); renderForm(); renderOverlay(); }
+function move(i, d) { var j = i + d; if (j < 0 || j >= S.cards.length) return; var t = S.cards[i]; S.cards[i] = S.cards[j]; S.cards[j] = t; renderList(); changed(); }
+function newId() { var n = S.cards.length + 1; while (byId('c' + n)) n++; return 'c' + n; }
+function firstPrompt() { var k = Object.keys(S.prompts); return k.length ? Number(k[0]) : 1; }
+function addCard() {
+  var n = S.cards.length;
+  var c = { id: newId(), who: 'New friend 新朋友', lang: '', prompt: firstPrompt(), x: 700 + (n % 6) * 90, y: 400 + (n % 4) * 70, rot: 0, pin: PIN_COLORS[n % PIN_COLORS.length], style: 'classic',
+    scene: 'default', photo: '', caption: '', audio: '', duration: 12, subs: [], original: '', zh: '', links: [] };
+  S.cards.push(c); selId = c.id; renderList(); renderForm(); changed();
+  ui.list.scrollTop = ui.list.scrollHeight;
+}
+function dupCard() {
+  var c = curCard(); if (!c) return; var d = clone(c); d.id = newId(); d.who = c.who + ' (copy)'; d.x = Math.min(1800, c.x + 60); d.y = Math.min(1000, c.y + 60); d.links = [];
+  S.cards.splice(S.cards.indexOf(c) + 1, 0, d); selId = d.id; renderList(); renderForm(); changed();
+}
+function delCard() {
+  var c = curCard(); if (!c) return;
+  ask('Delete the card “' + c.who + '”? You can press Undo afterwards. 删除这张卡片？之后可以撤销。', 'Yes, delete 删除', function () {
+    var i = S.cards.indexOf(c); S.cards.splice(i, 1);
+    S.cards.forEach(function (k) { k.links = k.links.filter(function (id) { return id !== c.id; }); });
+    var n = S.cards[Math.min(i, S.cards.length - 1)]; selId = n ? n.id : null; renderList(); renderForm(); changed();
+  });
+}
+function promptOptions() { return Object.keys(S.prompts).map(function (k) { return { value: k, label: k + ' · ' + S.prompts[k] }; }); }
+function sceneOptions() { return Object.keys(S.scenes).map(function (k) { return { value: k, label: k }; }); }
+
+function renderForm() {
+  var F = ui.form; if (!F) return; F.innerHTML = ''; ui.x = ui.y = null;
+  var c = curCard(); if (!c) return;
+  var h = el('h3', '', F, 'Edit: ' + (c.who || 'card')); zh(h, '编辑这张卡片');
+  var r = el('div', 'row2', F);
+  field(r, 'Name on the card', '名字', 'text', c, 'who', { after: renderList });
+  field(r, 'Language', '语言', 'text', c, 'lang', { after: renderList });
+  if (!S.prompts[c.prompt] && Object.keys(S.prompts).length) { /* unknown prompt number: still show it */ }
+  var po = promptOptions(); if (!S.prompts[c.prompt]) po.unshift({ value: c.prompt, label: String(c.prompt) });
+  field(F, 'Which question (tag on the card)', '问题', 'select', c, 'prompt', { options: po, number: true });
+
+  el('h3', '', F, 'Picture 照片');
+  var pf = fileField(F, 'Photo file', '照片', c, 'photo', 'assets/board/', 'image/*', { show: function (p, note) {
+    var th = $('.thumb', pf); if (th) th.remove(); if (!p) return;
+    th = el('img', 'thumb', pf); th.src = blobs[p] || p;
+    th.onerror = function () { th.remove(); if (!pending[p]) { note.textContent = 'Not found yet in the folder — the board shows a striped placeholder. 文件夹里还没有这张图'; note.className = 'note bad'; } };
+  } });
+  field(F, 'Short caption under the picture', '图片说明', 'text', c, 'caption');
+
+  el('h3', '', F, 'Recording 录音');
+  var af = fileField(F, 'Audio file (mp3 / m4a / ogg)', '音频', c, 'audio', 'assets/audio/', 'audio/*', {
+    picked: function (file, p) { var a = new Audio(blobs[p]); a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration)) { c.duration = Math.round(a.duration); if (ui.dur) ui.dur.value = c.duration; changed(); } }); },
+    show: function (p) { var old = $('audio', af); if (old) old.remove(); if (p) { var au = el('audio', '', af); au.controls = true; au.src = blobs[p] || p; } }
+  });
+  ui.dur = field(F, 'Length in seconds (only used if there is no audio file)', '时长(秒)', 'num', c, 'duration', { min: 1, step: 1 });
+
+  el('h3', '', F, 'Chinese subtitles 中文字幕');
+  el('div', 'hint', F, 'Each line appears at the second you give. 每一行在对应的秒数出现。');
+  var sb = el('div', '', F);
+  function renderSubs() {
+    sb.innerHTML = '';
+    c.subs.forEach(function (s, i) {
+      var row = el('div', 'sub', sb);
+      var t = el('input', '', row); t.type = 'number'; t.min = 0; t.step = 0.5; t.value = s.t; t.title = 'seconds 秒';
+      var z = el('input', '', row); z.type = 'text'; z.value = s.zh; z.placeholder = '中文字幕';
+      t.addEventListener('input', function () { s.t = parseFloat(t.value) || 0; changed(); });
+      t.addEventListener('change', function () { c.subs.sort(function (a, b) { return a.t - b.t; }); renderSubs(); changed(); });
+      z.addEventListener('input', function () { s.zh = z.value; changed(); });
+      btn(row, '✕', '', 'sm ghost', function () { c.subs.splice(i, 1); renderSubs(); changed(); });
+    });
+    var last = c.subs.length ? c.subs[c.subs.length - 1].t : -5;
+    btn(sb, '＋ Add a subtitle line', '加一行', 'sm', function () { c.subs.push({ t: last + 5, zh: '' }); renderSubs(); changed(); var ins = sb.querySelectorAll('.sub input[type=text]'); if (ins.length) ins[ins.length - 1].focus(); });
+  }
+  renderSubs();
+
+  el('h3', '', F, 'Back of the card 卡片背面');
+  field(F, 'Original handwriting text', '手写原文', 'area', c, 'original', { rows: 3 });
+  field(F, 'Chinese translation', '中文翻译', 'area', c, 'zh', { rows: 3 });
+
+  el('h3', '', F, 'Card style 卡片样式');
+  el('div', 'hint', F, 'Click a picture to choose how this card looks on the board (the back follows the same style). 点击图片选择这张卡片在板上的样子（背面同样式）。');
+  var gal = el('div', 'stylegal', F);
+  (window.LIA_STYLES || []).forEach(function (sd) {
+    var b = el('button', 'stylebtn' + (styleDef(c.style).id === sd.id ? ' on' : ''), gal); b.type = 'button'; b.title = sd.en;
+    var im = el('img', '', b); im.src = 'assets/ui/style-' + sd.id + '.jpg'; im.alt = ''; im.draggable = false;
+    var l = el('span', 'nm', b, sd.en); zh(l, sd.zh);
+    b.addEventListener('click', function () { c.style = sd.id; [].forEach.call(gal.children, function (x) { x.classList.toggle('on', x === b); }); changed(); renderOverlay(); });
+  });
+
+  el('h3', '', F, 'Look & place 外观与位置');
+  field(F, 'Background when this card is opened', '打开这张卡时的背景', 'select', c, 'scene', { options: sceneOptions() });
+  var pr = el('div', 'row2', F);
+  field(pr, 'Pin colour', '图钉颜色', 'color', c, 'pin', { after: renderList });
+  field(pr, 'Tilt (degrees)', '倾斜角度', 'range', c, 'rot', { min: -15, max: 15, step: 1 });
+  var szr = el('div', '', F);
+  slider(szr, 'Size of this card', '这张卡的大小', c, 'size', 0.5, 2, 0.05, pct, function () { renderOverlay(); });
+  el('div', 'hint', F, 'All cards together: Settings → “Size of all cards”. 所有卡片一起调：设置 → “所有卡片的大小”。');
+  var pp = el('div', 'row2', F);
+  ui.x = field(pp, 'Position across (x)', '横向位置', 'num', c, 'x', { min: 0, max: 1920, step: 5 });
+  ui.y = field(pp, 'Position down (y)', '纵向位置', 'num', c, 'y', { min: 0, max: 1080, step: 5 });
+  el('div', 'hint', F, 'Tip: in “Arrange” on the right, just drag the card. 提示：在右边“摆放”模式下直接拖动卡片。');
+
+  el('h3', '', F, 'Yarn: joined to… 毛线连接');
+  var lk = el('div', 'links', F), others = S.cards.filter(function (k) { return k !== c; });
+  if (!others.length) el('span', 'hint', lk, 'No other cards yet.');
+  others.forEach(function (o) {
+    var on = c.links.indexOf(o.id) >= 0 || o.links.indexOf(c.id) >= 0;
+    var l = el('label', '', lk), cb = el('input', '', l); cb.type = 'checkbox'; cb.checked = on; el('span', '', l, o.who || o.id);
+    cb.addEventListener('change', function () {
+      if (cb.checked) { if (c.links.indexOf(o.id) < 0) c.links.push(o.id); }
+      else { c.links = c.links.filter(function (id) { return id !== o.id; }); o.links = o.links.filter(function (id) { return id !== c.id; }); }
+      changed();
+    });
+  });
+  var b = el('div', 'btns', F);
+  btn(b, '▶ Show this card in preview', '预览这张卡', 'primary', function () { focus = selId; setMode('play'); rebuildPreview(true); });
+  btn(b, 'Duplicate', '复制', '', dupCard);
+  btn(b, 'Delete', '删除', 'danger', delCard);
+}
+
+/* ===================== LEFT: decorations tab ===================== */
+var paneDecor = $('#p-decor'), selDec = -1, decUi = {};
+function decThumb(it, o) {
+  var w = 58, h = 58; if (it.ar >= 1) h = 58 / it.ar; else w = 58 * it.ar;
+  var d = el('div', 'k-' + it.kind); d.style.width = w + 'px'; d.style.height = h + 'px'; d.innerHTML = window.LIA_DECOR.markup(it, o || {}); return d;
+}
+function curDec() { return S.decor[selDec] || null; }
+function selectDec(i) { selDec = i; renderDecor(); renderOverlay(); }
+function linesOnBoard() { return S.decor.filter(function (o) { var di = decDef(o.type); return di && di.kind === 'line'; }); }
+// the nearest point on any string, for hanging things on it
+function snapToLine(x, y, max) { return window.LIA_DECOR ? window.LIA_DECOR.nearestOnLines(S.decor, x, y, max || 18) : null; }
+function addDec(it) {
+  // drop it somewhere near the middle of the board, a little off so several don't stack exactly
+  var n = S.decor.length, d = { type: it.id, x: 960 + ((n * 97) % 360) - 180, y: 540 + ((n * 53) % 220) - 110, size: it.size, rot: Math.round(((n * 37) % 30) - 15), flip: false,
+    layer: (it.kind === 'tape' || it.kind === 'ink' || it.cat === 'hardware' || it.kind === 'hang') ? 'over' : 'under' };
+  if (it.kind === 'line') { d.x = 760 + (n * 37) % 120; d.y = 300 + (n * 61) % 360; d.x2 = d.x + 380; d.y2 = d.y + 12; d.sag = 22; d.rot = 0; }
+  if (it.kind === 'hang') { // hang it on the last string, a bit along from what already hangs there
+    d.rot = 0; var L = linesOnBoard(); L = L[L.length - 1];
+    if (L) { var P = window.LIA_DECOR.curve(L, 40), q = P[Math.min(38, 8 + (n * 7) % 30)]; d.x = Math.round(q.x); d.y = Math.round(q.y); } else { d.y = 380; }
+  }
+  if (it.text !== undefined) d.text = it.text; if (it.color) d.color = it.color;
+  S.decor.push(d); selDec = S.decor.length - 1; changed(); renderDecor(); renderOverlay();
+  paneDecor.scrollTop = 0;
+}
+function delDec() { if (!curDec()) return; S.decor.splice(selDec, 1); selDec = Math.min(selDec, S.decor.length - 1); changed(); renderDecor(); renderOverlay(); }
+function renderDecor() {
+  var P = paneDecor; P.innerHTML = ''; decUi = {};
+  var DK = window.LIA_DECOR; if (!DK) { el('div', 'note bad', P, 'js/decor.js is missing. 缺少 js/decor.js'); return; }
+  DK.injectDefs(document);
+  var d = curDec(), it = d && decDef(d.type);
+  el('h3', '', P, 'Decorations 装饰');
+  el('div', 'hint', P, 'Click anything in the pack below to put it on the board, then drag it in the preview on the right. On the preview: mouse wheel = bigger / smaller, Shift + wheel = turn, Delete key = remove. 点击下面的装饰把它放到板上，然后在右边预览里拖动。滚轮 = 放大缩小，Shift+滚轮 = 旋转，Delete 键 = 删除。');
+  if (d && it) {
+    var box = el('div', 'block decsel', P);
+    var head = el('div', 'valline', box); head.appendChild(decThumb(it, d)).style.flex = 'none'; var hn = el('b', '', head, it.en); zh(hn, it.zh);
+    if (it.kind === 'line') {
+      el('div', 'hint', box, 'Drag the round handles on the preview to move each end; drag the string itself to move all of it (things hanging on it come along). 在预览里拖动两端的圆点来移动端点，拖动绳子本身整体移动（挂在上面的东西会跟着走）。');
+      var prevSag = d.sag;
+      slider(box, 'How much it hangs down in the middle', '中间下垂多少', d, 'sag', 0, 160, 1, function (v) { return v + ' px'; }, function (v) {
+        var old = { x: d.x, y: d.y, x2: d.x2, y2: d.y2, sag: prevSag }; followLine(d, attachedTo(old)); prevSag = v; renderOverlay(); });
+    } else {
+    if (it.kind === 'hang') el('div', 'hint', box, 'Drag its top point onto a string and it hangs there. Anywhere else it gets its own pin. 把它的顶端拖到绳子上就会挂在绳子上；放在别处会有一个图钉。');
+    slider(box, 'Size', '大小', d, 'size', 12, 420, 1, function (v) { return v + ' px'; });
+    slider(box, it.kind === 'hang' ? 'Tilt' : 'Turn', '旋转角度', d, 'rot', it.kind === 'hang' ? -30 : -180, it.kind === 'hang' ? 30 : 180, 1, function (v) { return v + '°'; });
+    }
+    var lr = el('div', 'row2', box);
+    field(lr, 'Where', '放在哪一层', 'select', d, 'layer', { options: (it.kind === 'line' || it.kind === 'hang') ? [{ value: 'under', label: 'Under the cards 卡片下面' }, { value: 'over', label: 'On top of the cards 卡片上面' }] :
+      [{ value: 'under', label: 'On the cork, under cards 软木上（卡片下面）' }, { value: 'over', label: 'On top (sticks to a card) 最上层（贴在卡片上）' }] });
+    field(lr, 'Mirror', '镜像翻转', 'check', d, 'flip');
+    if (it.text !== undefined) field(box, 'Text (Enter = new line)', '文字（回车换行）', 'area', d, 'text', { rows: 2, after: function () { renderOverlay(); } });
+    if (it.kind === 'ink') field(box, 'Ink colour', '墨水颜色', 'color', d, 'color');
+    el('div', 'hint', box, it.kind === 'line' ? 'Ends: (' + Math.round(d.x) + ', ' + Math.round(d.y) + ') → (' + Math.round(d.x2) + ', ' + Math.round(d.y2) + ')' : 'Position: x ' + Math.round(d.x) + ', y ' + Math.round(d.y) + ' — drag it on the preview. 在预览里拖动来移动。' + (it.kind === 'hang' ? (snapToLine(d.x, d.y, 3) ? '  Hanging on a string. 挂在绳子上。' : '  On its own pin. 用自己的图钉。') : ''));
+    var bb = el('div', 'btns', box);
+    btn(bb, 'Duplicate', '复制', 'sm', function () { var c2 = clone(d); c2.x = Math.min(1880, c2.x + 40); c2.y = Math.min(1040, c2.y + 30); if (c2.x2 != null) { c2.x2 = Math.min(1880, c2.x2 + 40); c2.y2 = Math.min(1040, c2.y2 + 30); } if (it.kind === 'hang') { var sn = snapToLine(c2.x, c2.y - 30, 40); if (sn) { c2.x = Math.round(sn.x); c2.y = Math.round(sn.y); } } S.decor.splice(selDec + 1, 0, c2); selDec++; changed(); renderDecor(); renderOverlay(); });
+    btn(bb, 'Bring to front', '移到前面', 'sm', function () { var x = S.decor.splice(selDec, 1)[0]; S.decor.push(x); selDec = S.decor.length - 1; changed(); renderDecor(); renderOverlay(); });
+    btn(bb, 'Send to back', '移到后面', 'sm', function () { var x = S.decor.splice(selDec, 1)[0]; S.decor.unshift(x); selDec = 0; changed(); renderDecor(); renderOverlay(); });
+    btn(bb, 'Remove', '删除', 'sm danger', delDec);
+  }
+  if (S.decor.length) {
+    el('h3', '', P, 'On the board (' + S.decor.length + ') 板上的装饰');
+    var L = el('div', 'list declist', P); L.style.maxHeight = '170px'; L.style.overflow = 'auto';
+    S.decor.forEach(function (o, i) {
+      var di = decDef(o.type), row = el('div', 'item' + (i === selDec ? ' sel' : ''), L);
+      el('span', 'num', row, String(i + 1)); el('span', 'nm', row, (di ? di.en : o.type) + (o.text ? ' · “' + String(o.text).replace(/\n/g, ' ') + '”' : ''));
+      el('small', 'hint', row, o.layer === 'over' ? 'top 上层' : 'cork 软木');
+      var x = btn(row, '✕', '', 'sm ghost', function (e) { e.stopPropagation(); S.decor.splice(i, 1); if (selDec >= S.decor.length) selDec = S.decor.length - 1; changed(); renderDecor(); renderOverlay(); }); x.title = 'Remove 删除';
+      row.addEventListener('click', function () { selectDec(i); });
+    });
+  }
+  DK.cats.forEach(function (cat) {
+    var h = el('h3', '', P, cat.en); zh(h, cat.zh);
+    var g = el('div', 'decgal', P);
+    DK.items.forEach(function (di) {
+      if (di.cat !== cat.id) return;
+      var b = el('button', 'decbtn', g); b.type = 'button'; b.title = di.en + ' ' + di.zh;
+      el('div', 'th', b).appendChild(decThumb(di));
+      b.addEventListener('click', function () { addDec(di); });
+    });
+  });
+}
+
+/* ===================== LEFT: scenes tab ===================== */
+var paneScenes = $('#p-scenes');
+function usedBy(key) { return S.cards.filter(function (c) { return c.scene === key; }).length; }
+function renderScenes() {
+  paneScenes.innerHTML = '';
+  el('h3', '', paneScenes, 'Background scenes 背景场景');
+  el('div', 'hint', paneScenes, 'A scene is the video (or colour wash) behind the board. Each card picks one. 场景 = 板子后面的背景视频（没有视频时显示渐变色）。每张卡可以选一个。');
+  Object.keys(S.scenes).forEach(function (key) {
+    var s = S.scenes[key], b = el('div', 'block', paneScenes);
+    var head = el('div', '', b); el('b', '', head, key);
+    el('span', 'zh', head, key === 'default' ? '（总览时的背景，不能删除）' : '（' + usedBy(key) + ' 张卡使用）');
+    var sw = el('div', 'sw', b);
+    function paint() { sw.style.background = 'linear-gradient(90deg,' + s.colors[0] + ',' + s.colors[1] + ')'; }
+    paint();
+    var cr = el('div', 'row2', b);
+    field(cr, 'Colour 1', '颜色 1', 'color', s.colors, 0, { after: paint });
+    field(cr, 'Colour 2', '颜色 2', 'color', s.colors, 1, { after: paint });
+    fileField(b, 'Video file (mp4)', '视频', s, 'video', 'assets/video/', 'video/*');
+    if (key !== 'default') {
+      var rn = el('div', 'fileline', b); var ti = el('input', '', rn); ti.type = 'text'; ti.value = key; ti.title = 'scene name 场景名称';
+      btn(rn, 'Rename', '改名', 'sm', function () { renameScene(key, ti.value.trim()); });
+      btn(rn, 'Delete scene', '删除', 'sm danger', function () {
+        ask('Delete scene “' + key + '”? Cards using it will switch to “default”. 删除场景？使用它的卡片会改用 default。', 'Yes, delete 删除', function () {
+          S.cards.forEach(function (c) { if (c.scene === key) c.scene = 'default'; }); delete S.scenes[key]; renderScenes(); renderForm(); changed();
+        });
+      });
+    }
+  });
+  var add = el('div', 'fileline', paneScenes); var ni = el('input', '', add); ni.type = 'text'; ni.placeholder = 'new scene name, e.g. snow 新场景名称';
+  btn(add, '＋ Add a scene', '新场景', 'primary', function () {
+    var k = ni.value.trim(); if (!validKey(k)) return; S.scenes[k] = { video: '', colors: ['#c98a35', '#6e3414'] }; renderScenes(); renderForm(); changed();
+  });
+  el('div', 'hint', paneScenes, 'Names: letters, numbers, - and _ only. 名称只能用字母、数字、- 和 _。');
+}
+function validKey(k) { return /^[A-Za-z0-9_-]+$/.test(k) && !S.scenes[k]; }
+function renameScene(old, nu) {
+  if (!validKey(nu)) { setStatus('That name is empty, taken, or has odd characters. 名称不可用'); return; }
+  var ns = {}; Object.keys(S.scenes).forEach(function (k) { ns[k === old ? nu : k] = S.scenes[k]; }); S.scenes = ns;
+  S.cards.forEach(function (c) { if (c.scene === old) c.scene = nu; }); renderScenes(); renderForm(); changed();
+}
+
+/* ===================== LEFT: settings tab ===================== */
+var paneSet = $('#p-settings');
+function renderSettings() {
+  var c = S.config, P = paneSet; P.innerHTML = '';
+  el('h3', '', P, 'Board frame 画板边框');
+  el('div', 'hint', P, 'Pick the colour of the frame, or no frame at all for a freer, bare-cork look. 选择边框颜色，或者不要边框（只有软木板，更自由）。');
+  var fg = el('div', 'frames', P), fr = c.frame;
+  (window.LIA_FRAMES || []).forEach(function (fd) {
+    var b = el('button', 'framebtn' + (fr.style === fd.id ? ' on' : ''), fg); b.type = 'button'; b.title = fd.en;
+    var sw = el('span', 'sw' + (fd.id === 'none' ? ' none' : fd.id === 'custom' ? ' custom' : ''), b);
+    if (fd.swatch) sw.style.setProperty('--c', fd.swatch); if (fd.id === 'custom') sw.style.setProperty('--c', fr.color);
+    el('span', '', b, fd.en); zh(b, fd.zh);
+    b.addEventListener('click', function () { fr.style = fd.id; changed(); renderSettings(); });
+  });
+  if (fr.style === 'custom') {
+    var cr2 = el('div', 'row2', P);
+    field(cr2, 'Custom colour', '自选颜色', 'color', fr, 'color', { after: function () { var sw = $('.framebtn.on .sw', fg); if (sw) sw.style.setProperty('--c', fr.color); } });
+    field(cr2, 'Finish', '质感', 'select', fr, 'finish', { options: [{ value: 'paint', label: 'Painted wood 刷漆的木头' }, { value: 'stain', label: 'Stained wood (grain shows) 木纹染色' }] });
+  }
+  if (fr.style !== 'none') slider(P, 'Frame thickness', '边框宽度', fr, 'width', 24, 80, 2, function (v) { return v + ' px'; });
+
+  el('h3', '', P, 'Lived-in look 使用痕迹与光线');
+  slider(P, 'Wear (old pin holes, staples, faded patches, chipped paint)', '旧痕迹（旧钉孔、订书钉、褪色、掉漆）', c, 'wear', 0, 1, 0.05, function (v) { return v === 0 ? 'new 全新' : pct(v); });
+  field(P, 'Light on the board', '画板上的光线', 'select', c, 'light', { options: [
+    { value: 'lamp', label: 'Warm lamp from the top left 温暖的台灯光（左上）' },
+    { value: 'window', label: 'Afternoon sun through a window 午后窗外的阳光' },
+    { value: 'even', label: 'Even, flat light 均匀的光' }] });
+
+  el('h3', '', P, 'Card size 卡片大小');
+  slider(P, 'Size of all cards', '所有卡片的大小', c, 'cardScale', 0.5, 1.6, 0.05, pct, function () { renderOverlay(); });
+  el('div', 'hint', P, 'Each card can also have its own size: Cards tab → “Size of this card”. 每张卡也可以单独调大小：卡片 → “这张卡的大小”。');
+  var sz = el('div', 'row2', P);
+  field(sz, 'Base card width (px)', '基础宽度', 'num', c, 'cardW', { min: 120, max: 600, step: 10, after: function () { renderOverlay(); } });
+  field(sz, 'Base card height (px)', '基础高度', 'num', c, 'cardH', { min: 90, max: 500, step: 10, after: function () { renderOverlay(); } });
+
+  el('h3', '', P, 'Opening 开场');
+  field(P, 'Show the black opening screen', '显示黑屏开场', 'check', c.opening, 'enabled');
+  field(P, 'Opening line (English)', '开场文字（英文）', 'text', c.opening, 'text');
+  field(P, 'Opening line (Chinese)', '开场文字（中文）', 'text', c.opening, 'textZh');
+  field(P, 'Small hint at the bottom', '底部提示', 'text', c.opening, 'hint');
+
+  el('h3', '', P, 'Camera 镜头');
+  field(P, 'Zoom on an opened card (1 = whole board)', '放大倍数', 'range', c, 'zoom', { min: 1, max: 4, step: 0.1, after: function (v, i) { zl.textContent = ' ' + v; } });
+  var zl = el('span', 'hint', P, ' ' + c.zoom);
+  field(P, 'Right arrow on the last card goes back to the first', '最后一张后回到第一张', 'check', c, 'wrap');
+  field(P, 'Yarn slack (0 = tight, 1 = loose)', '毛线松紧（0 = 拉紧，1 = 松）', 'range', c, 'yarnSlack', { min: 0, max: 1, step: 0.05, after: function (v) { yl.textContent = ' ' + v; } });
+  var yl = el('span', 'hint', P, ' ' + c.yarnSlack);
+
+  el('h3', '', P, 'Board picture 画板图片');
+  el('div', 'hint', P, 'Your Canva board, 1920×1080 PNG/JPG. Empty = built-in wood and cork. 留空 = 自带木板软木。');
+  fileField(P, 'Board image', '画板图片', c, 'boardImage', 'assets/board/', 'image/*', { nullable: true });
+
+  el('h3', '', P, 'Photo textures 照片材质（可选）');
+  el('div', 'hint', P, 'Optional real photos for a more realistic look. Empty = built-in texture. 可选的真实照片；留空 = 自带材质。');
+  fileField(P, 'Cork photo', '软木照片', c.textures, 'cork', 'assets/board/', 'image/*', { nullable: true });
+  field(P, 'Cork tile size (0 = one big image, nothing repeats; e.g. 0.3 = tile a small photo)', '软木平铺大小（0 = 单张大图，不重复）', 'num', c.textures, 'corkScale', { min: 0, max: 1, step: 0.05 });
+  fileField(P, 'Wood grain photo (frame)', '木纹照片（边框）', c.textures, 'wood', 'assets/board/', 'image/*', { nullable: true });
+  fileField(P, 'Paper photo (cards, tileable)', '纸张照片（卡片）', c.textures, 'paper', 'assets/board/', 'image/*', { nullable: true });
+
+  el('h3', '', P, 'Corner leaves & sound 角落的叶子和声音');
+  el('div', 'hint', P, 'No sound plays until a leaf is clicked. Click the happy leaf = dry ambient sound, the sad leaf = wet ambient sound. Drag the leaves on the board in “Arrange” mode on the right. 点开心的叶子播放“干”的环境音，点难过的叶子播放“湿”的环境音；点击前没有声音。可在右边“摆放”模式拖动。');
+  [['leafHappy', 'Happy leaf (dry ambient sound)', '开心的叶子 · 干', 1590, 905], ['leafSad', 'Sad leaf (wet ambient sound)', '难过的叶子 · 湿', 1695, 915]].forEach(function (d) {
+    var key = d[0], wrap = el('div', 'leafbox', P);
+    var f = label(wrap, d[1], d[2]); f.classList.add('chk'); var cb = el('input', '', f); cb.type = 'checkbox'; cb.checked = !!c.props[key]; f.insertBefore(cb, f.firstChild);
+    cb.addEventListener('change', function () { c.props[key] = cb.checked ? (c.props[key] || { x: d[3], y: d[4], size: 120, sound: null }) : null; changed(); renderSettings(); });
+    if (c.props[key]) {
+      var xy = el('div', 'row2', wrap);
+      field(xy, 'x', '横向 x', 'num', c.props[key], 'x', { min: 0, max: 1920, step: 5 });
+      field(xy, 'y', '纵向 y', 'num', c.props[key], 'y', { min: 0, max: 1080, step: 5 });
+      field(wrap, 'Size on the board (px)', '大小（像素）', 'num', c.props[key], 'size', { min: 40, max: 400, step: 5 });
+      fileField(wrap, 'Sound file', '声音文件', c.props[key], 'sound', 'assets/audio/', 'audio/*', { nullable: true });
+      fileField(wrap, 'Picture (transparent PNG; empty = built-in drawing)', '图片（透明PNG；留空 = 自带绘制）', c.props[key], 'image', 'assets/board/', 'image/png', { nullable: true });
+    }
+  });
+  el('h3', '', P, 'Ambient sound switch 环境音开关');
+  el('div', 'hint', P, 'Wired earbuds hanging on a string: click them = ambient sound on / off; the little remote on the cable: top = louder, bottom = quieter (keys + and −). Drag them in “Arrange” mode; drop the top onto a string and they hang there. 挂在绳子上的有线耳机：点击 = 开/关环境音；线控上面 = 大声，下面 = 小声（键盘 + 和 −）。');
+  (function () {
+    var wrap = el('div', 'leafbox', P), f = label(wrap, 'Wired earbuds on a string', '挂在绳子上的有线耳机'); f.classList.add('chk');
+    var cb = el('input', '', f); cb.type = 'checkbox'; cb.checked = !!c.props.earbuds; f.insertBefore(cb, f.firstChild);
+    cb.addEventListener('change', function () {
+      if (cb.checked) { var L = linesOnBoard()[0], q = L ? window.LIA_DECOR.curve(L, 40)[14] : { x: 268, y: 505 }; c.props.earbuds = c.props.earbuds || { x: Math.round(q.x), y: Math.round(q.y), size: 120 }; }
+      else c.props.earbuds = null;
+      changed(); renderSettings();
+    });
+    if (c.props.earbuds) {
+      slider(wrap, 'Size on the board', '大小', c.props.earbuds, 'size', 60, 220, 1, function (v) { return v + ' px'; });
+      if (!snapToLine(c.props.earbuds.x, c.props.earbuds.y, 3)) el('div', 'hint', wrap, 'Not on a string right now, so they hang from a pin. Add a string in the Decorations tab and drop them onto it. 现在不在绳子上（用图钉挂着）。可以在“装饰”里加一根绳子再把耳机拖上去。');
+    }
+    slider(P, 'Starting volume of the ambient sound', '环境音的初始音量', c, 'ambientVolume', 0.2, 1.6, 0.1, pct);
+  })();
+  [['headphones', 'Big headphones on a brass peg (the old version)', '铜钉上的大耳机（旧版）', 270, 905]].forEach(function (d) {
+    var key = d[0], wrap = el('div', '', P);
+    var f = label(wrap, d[1], d[2]); f.classList.add('chk'); var cb = el('input', '', f); cb.type = 'checkbox'; cb.checked = !!c.props[key]; f.insertBefore(cb, f.firstChild);
+    cb.addEventListener('change', function () { c.props[key] = cb.checked ? (c.props[key] || { x: d[3], y: d[4], size: 120, image: null }) : null; changed(); renderSettings(); });
+    if (c.props[key]) {
+      field(wrap, 'Size on the board (px)', '大小（像素）', 'num', c.props[key], 'size', { min: 40, max: 400, step: 5 });
+      if (c.props[key].hook === undefined) c.props[key].hook = true;
+      field(wrap, 'Hang from a brass peg (needs a picture)', '挂在铜钉上（需要图片）', 'check', c.props[key], 'hook');
+      fileField(wrap, 'Picture (transparent PNG; empty = built-in drawing)', '图片（透明PNG；留空 = 自带绘制）', c.props[key], 'image', 'assets/board/', 'image/png', { nullable: true });
+    }
+  });
+  field(P, 'Falling leaves while a scene has no video', '没有视频时飘落叶', 'check', c, 'fallbackLeaves');
+
+  el('h3', '', P, 'Questions (tags on cards) 问题标签');
+  var pl = el('div', '', P);
+  function renderPrompts() {
+    pl.innerHTML = '';
+    Object.keys(S.prompts).forEach(function (k) {
+      var row = el('div', 'sub', pl); row.style.gridTemplateColumns = '40px 1fr 28px';
+      el('span', '', row, k);
+      var t = el('input', '', row); t.type = 'text'; t.value = S.prompts[k];
+      t.addEventListener('input', function () { S.prompts[k] = t.value; changed(); });
+      t.addEventListener('change', function () { renderForm(); });
+      btn(row, '✕', '', 'sm ghost', function () {
+        if (S.cards.some(function (x) { return String(x.prompt) === k; })) { setStatus('Some cards still use question ' + k + '. 还有卡片在使用这个问题'); return; }
+        delete S.prompts[k]; renderPrompts(); renderForm(); changed();
+      });
+    });
+    btn(pl, '＋ Add a question', '加一个问题', 'sm', function () {
+      var n = 1; while (S.prompts[n]) n++; S.prompts[n] = 'New question'; renderPrompts(); renderForm(); changed();
+    });
+  }
+  renderPrompts();
+}
+
+/* ===================== tabs ===================== */
+document.querySelectorAll('.tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.dataset.tab); });
+    if (b.dataset.tab === 'cards') renderForm(); if (b.dataset.tab === 'scenes') renderScenes(); if (b.dataset.tab === 'decor') renderDecor();
+    ovl.classList.toggle('decmode', b.dataset.tab === 'decor');
+  });
+});
+
+/* ===================== RIGHT: preview + arrange overlay ===================== */
+var ifr = $('#ifr'), ovl = $('#ovl'), pvwrap = $('#pvwrap');
+var BODY = '<div id="stage"><div id="bg"></div><canvas id="leaves" width="1920" height="1080"></canvas><div id="camera"><div id="board"></div>' +
+  '<svg id="yarn" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div id="cards"></div>' +
+  '<svg id="pins" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div id="props"></div></div>' +
+  '<div id="subtitle"></div><div id="hud"></div><div id="intro"><div id="introHint">Click or press any key to begin</div><div id="introText"></div></div></div>';
+// ^ keep in step with the markup in index.html
+var introNext = false;
+function previewHtml() {
+  var d = clean(), sub = function (p) { return p && blobs[p] ? blobs[p] : p; };
+  d.config.boardImage = sub(d.config.boardImage); ['cork', 'wood', 'paper'].forEach(function (k) { d.config.textures[k] = sub(d.config.textures[k]); }); ['leafHappy', 'leafSad'].forEach(function (k) { if (d.config.props[k]) d.config.props[k].sound = sub(d.config.props[k].sound); }); ['headphones', 'leafHappy', 'leafSad'].forEach(function (k) { if (d.config.props[k]) d.config.props[k].image = sub(d.config.props[k].image); });
+  Object.keys(d.scenes).forEach(function (k) { if (d.scenes[k].video) d.scenes[k].video = sub(d.scenes[k].video); });
+  d.cards.forEach(function (c) { if (c.photo) c.photo = sub(c.photo); if (c.audio) c.audio = sub(c.audio); });
+  var stubs = $('#pvSound').checked ? '' : '<script>window.AudioContext=window.webkitAudioContext=undefined;window.Audio=function(){var a=document.createElement("audio");a.play=function(){return Promise.resolve()};return a};<\/script>';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="css/style.css"><style>#hud{display:none!important}</style></head><body>' + BODY + stubs +
+    '<script>window.LIA=' + JSON.stringify(d).replace(/</g, '\\u003c') + ';<\/script><script src="js/styles.js"><\/script><script src="js/decor.js"><\/script><script src="js/app.js"><\/script></body></html>';
+}
+function rebuildPreview(explicit) {
+  clearTimeout(tPrev);
+  if (mode === 'play' && explicit !== true) { try { focus = ifr.contentWindow.LIA_API.state().sel || null; } catch (e) {} }
+  var showIntro = introNext; introNext = false;
+  ifr.onload = function () {
+    try { var api = ifr.contentWindow.LIA_API; if (!api) return; if (!showIntro) { api.skipIntro(); if (focus && byId(focus)) api.select(focus); } } catch (e) { console.warn(e); }
+  };
+  ifr.srcdoc = previewHtml();
+}
+function fitPreview() {
+  var r = $('#right'), top = pvwrap.getBoundingClientRect().top - r.getBoundingClientRect().top + r.scrollTop;
+  var w = Math.max(480, Math.min(r.clientWidth - 28, (r.clientHeight - top - 14) * 16 / 9)), h = w * 9 / 16;
+  sc = w / 1920; pvwrap.style.width = w + 'px'; pvwrap.style.height = h + 'px';
+  ifr.style.transform = ovl.style.transform = 'scale(' + sc + ')';
+}
+addEventListener('resize', fitPreview);
+
+function setMode(m) {
+  mode = m; $('#mArrange').classList.toggle('on', m === 'arrange'); $('#mPlay').classList.toggle('on', m === 'play');
+  ovl.style.display = m === 'arrange' ? '' : 'none';
+  if (m === 'arrange') { focus = null; clearTimeout(tPrev); rebuildPreview(); }
+  $('#pvHint').textContent = m === 'arrange' ? 'Drag a card, a decoration, the earbuds or the leaves to move it. Decorations: wheel = size, Shift+wheel = turn; strings: wheel = sag. 拖动卡片、装饰或彩蛋来移动；装饰：滚轮 = 大小，Shift+滚轮 = 旋转。' : 'This is the real page. Click cards, press Left/Right. 这是真实页面，可以点击卡片、按左右键。';
+}
+$('#mArrange').addEventListener('click', function () { setMode('arrange'); });
+$('#mPlay').addEventListener('click', function () { setMode('play'); });
+$('#pvCard').addEventListener('click', function () { focus = selId; setMode('play'); rebuildPreview(true); });
+$('#pvOver').addEventListener('click', function () { focus = null; rebuildPreview(true); });
+$('#pvIntro').addEventListener('click', function () { focus = null; introNext = true; setMode('play'); rebuildPreview(true); });
+$('#pvSound').addEventListener('change', function () { rebuildPreview(); });
+
+function renderOverlay() {
+  ovl.innerHTML = ''; if (!S) return;
+  S.cards.forEach(function (c) {
+    var sd = styleDef(c.style), k = (S.config.cardScale || 1) * (c.size || 1), CW = Math.round(S.config.cardW * sd.w * k), CH = Math.round(S.config.cardH * sd.h * k);
+    var b = el('div', 'box' + (c.id === selId ? ' sel' : ''), ovl, c.who || c.id);
+    b.style.cssText += ';left:' + (c.x - CW / 2) + 'px;top:' + (c.y - CH / 2) + 'px;width:' + CW + 'px;height:' + CH + 'px;transform:rotate(' + c.rot + 'deg)';
+    drag(b, c, function () { if (selId !== c.id) { selId = c.id; renderList(); if ($('#p-cards').classList.contains('on')) renderForm(); b.parentNode && [].forEach.call(ovl.children, function (x) { x.classList.toggle('sel', x === b); }); } },
+      function (x, y) { b.style.left = (x - CW / 2) + 'px'; b.style.top = (y - CH / 2) + 'px'; if (ui.x && c.id === selId) { ui.x.value = Math.round(x); ui.y.value = Math.round(y); } });
+  });
+  var EB = S.config.props.earbuds;
+  if (EB) { // earbuds hang from their top point (where the cable goes over the string)
+    var eb = el('div', 'box prop eb', ovl, '🎧'); eb.title = 'Earbuds (ambient sound). Drop the top onto a string. 耳机：把顶端放到绳子上。';
+    var ebPlace = function () { var z = EB.size || 110, h = z * 2.3; eb.style.cssText = 'left:' + (EB.x - z / 2) + 'px;top:' + (EB.y - h * 6 / 230) + 'px;width:' + z + 'px;height:' + h + 'px'; };
+    ebPlace();
+    drag(eb, EB, null, function (x, y) { var sn = snapToLine(x, y); if (sn) { EB.x = Math.round(sn.x); EB.y = Math.round(sn.y); } ebPlace(); });
+  }
+  [['headphones', '🎧'], ['leafHappy', '😊'], ['leafSad', '😢']].forEach(function (d) {
+    var p = S.config.props[d[0]]; if (!p) return; var z = p.size || 120;
+    var b = el('div', 'box prop', ovl, d[1]); b.style.width = b.style.height = z + 'px'; b.style.left = (p.x - z / 2) + 'px'; b.style.top = (p.y - z / 2) + 'px';
+    drag(b, p, null, function (x, y) { b.style.left = (x - z / 2) + 'px'; b.style.top = (y - z / 2) + 'px'; });
+  });
+  // decorations: thin outlines on top, so they can be grabbed even when they sit on a card
+  var DKo = window.LIA_DECOR, lineSvg = null;
+  S.decor.forEach(function (o, i) {
+    var it = decDef(o.type); if (!it) return;
+    function pick() { if (selDec !== i) { selDec = i; [].forEach.call(ovl.querySelectorAll('.dec'), function (x) { x.classList.toggle('sel', x.dataset.i == i); }); } showDecTab(); }
+    if (it.kind === 'line') { // a fat invisible stroke to grab the string, plus a handle on each end
+      if (!lineSvg) { lineSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); lineSvg.setAttribute('class', 'lines'); lineSvg.setAttribute('viewBox', '0 0 1920 1080'); ovl.appendChild(lineSvg); }
+      var pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('class', 'dec ln' + (i === selDec ? ' sel' : '')); pth.dataset.i = i; lineSvg.appendChild(pth);
+      var t0 = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t0.textContent = it.en + ' ' + it.zh + ' (wheel = sag 滚轮 = 下垂)'; pth.appendChild(t0);
+      var h1 = el('div', 'box dec end' + (i === selDec ? ' sel' : ''), ovl), h2 = el('div', 'box dec end' + (i === selDec ? ' sel' : ''), ovl), p2 = { x: o.x2, y: o.y2 };
+      h1.dataset.i = h2.dataset.i = i; h1.title = h2.title = 'Drag this end 拖动这一端';
+      var lplace = function () { pth.setAttribute('d', DKo.curve(o, 2).d); h1.style.left = (o.x - 11) + 'px'; h1.style.top = (o.y - 11) + 'px'; h2.style.left = (o.x2 - 11) + 'px'; h2.style.top = (o.y2 - 11) + 'px'; };
+      lplace();
+      var att = null, body = { x: o.x, y: o.y }, start = null;
+      var grab = function () { pick(); att = attachedTo(o); };
+      var follow = function () { att.forEach(function (a) { var q = DKo.curve(o, 80)[a.k]; a.o.x = Math.round(q.x); a.o.y = Math.round(q.y); }); lplace(); };
+      drag(h1, o, grab, function () { follow(); });
+      drag(h2, p2, grab, function (x, y) { o.x2 = x; o.y2 = y; follow(); });
+      drag(pth, body, function () { grab(); body.x = o.x; body.y = o.y; start = { x: o.x, y: o.y, x2: o.x2, y2: o.y2 }; }, function (x, y) {
+        var dx = x - start.x, dy = y - start.y; o.x = start.x + dx; o.y = start.y + dy; o.x2 = start.x2 + dx; o.y2 = start.y2 + dy; follow(); });
+      pth.addEventListener('wheel', function (e) { e.preventDefault(); pick(); var a2 = attachedTo(o); o.sag = Math.max(0, Math.min(160, o.sag + (e.deltaY > 0 ? 3 : -3))); att = a2; follow(); changed(); }, { passive: false });
+      return;
+    }
+    var b = el('div', 'box dec' + (i === selDec ? ' sel' : ''), ovl); b.title = it.en + ' ' + it.zh; b.dataset.i = i;
+    if (it.kind === 'hang') { // placed by its hanging point; snaps onto strings
+      var ax = it.anchor[0], ay = it.anchor[1];
+      var hplace = function () { var w = o.size, h = o.size / it.ar; b.style.left = (o.x - ax * w) + 'px'; b.style.top = (o.y - ay * h) + 'px'; b.style.width = w + 'px'; b.style.height = h + 'px'; b.style.transformOrigin = (ax * 100) + '% ' + (ay * 100) + '%'; b.style.transform = 'rotate(' + o.rot + 'deg)'; };
+      hplace();
+      drag(b, o, pick, function (x, y) { var sn = snapToLine(x, y); if (sn) { o.x = Math.round(sn.x); o.y = Math.round(sn.y); } hplace(); });
+      b.addEventListener('wheel', function (e) {
+        e.preventDefault(); selDec = i;
+        if (e.shiftKey) o.rot = Math.max(-30, Math.min(30, o.rot + (e.deltaY > 0 ? 2 : -2)));
+        else o.size = Math.max(12, Math.min(420, Math.round(o.size * (e.deltaY > 0 ? 0.93 : 1.075))));
+        hplace(); changed(); clearTimeout(decUi.t); decUi.t = setTimeout(function () { if ($('#p-decor').classList.contains('on')) renderDecor(); }, 250);
+      }, { passive: false });
+      return;
+    }
+    function place() { var w = o.size, h = o.size / it.ar; b.style.left = (o.x - w / 2) + 'px'; b.style.top = (o.y - h / 2) + 'px'; b.style.width = w + 'px'; b.style.height = h + 'px'; b.style.transform = 'rotate(' + o.rot + 'deg)'; }
+    place();
+    drag(b, o, pick, function () { place(); });
+    b.addEventListener('wheel', function (e) {
+      e.preventDefault(); selDec = i;
+      if (e.shiftKey) o.rot = Math.round(((o.rot + (e.deltaY > 0 ? 5 : -5)) + 540) % 360 - 180);
+      else o.size = Math.max(12, Math.min(420, Math.round(o.size * (e.deltaY > 0 ? 0.93 : 1.075))));
+      place(); changed(); clearTimeout(decUi.t); decUi.t = setTimeout(function () { if ($('#p-decor').classList.contains('on')) renderDecor(); }, 250);
+    }, { passive: false });
+  });
+}
+// things hanging on a string (and the earbuds): remember where along the string each one is, so they move with it
+function attachedTo(line) {
+  var DK = window.LIA_DECOR, P = DK.curve(line, 80), out = [];
+  function near(obj) { var best = -1, bd = 14; P.forEach(function (q, k) { var dd = Math.hypot(q.x - obj.x, q.y - obj.y); if (dd < bd) { bd = dd; best = k; } }); if (best >= 0) out.push({ o: obj, k: best }); }
+  S.decor.forEach(function (o) { var di = decDef(o.type); if (di && di.kind === 'hang') near(o); });
+  if (S.config.props.earbuds) near(S.config.props.earbuds);
+  return out;
+}
+function followLine(line, att) { var P = window.LIA_DECOR.curve(line, 80); att.forEach(function (a) { a.o.x = Math.round(P[a.k].x); a.o.y = Math.round(P[a.k].y); }); }
+function showDecTab() {
+  var t = document.querySelector('.tabs button[data-tab="decor"]');
+  if (!t.classList.contains('on')) t.click(); else renderDecor();
+}
+addEventListener('keydown', function (e) {
+  if ((e.key === 'Delete' || e.key === 'Backspace') && $('#p-decor').classList.contains('on') && curDec() && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); delDec(); }
+});
+function drag(node, obj, onStart, onMove) {
+  node.addEventListener('pointerdown', function (e) {
+    e.preventDefault(); node.setPointerCapture(e.pointerId); if (onStart) onStart();
+    var sx = e.clientX, sy = e.clientY, ox = obj.x, oy = obj.y, moved = false;
+    function mv(ev) {
+      var nx = Math.max(0, Math.min(1920, Math.round((ox + (ev.clientX - sx) / sc) / 5) * 5)), ny = Math.max(0, Math.min(1080, Math.round((oy + (ev.clientY - sy) / sc) / 5) * 5));
+      if (nx !== obj.x || ny !== obj.y) { moved = true; obj.x = nx; obj.y = ny; onMove(nx, ny); }
+    }
+    function up() {
+      node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); node.removeEventListener('pointercancel', up);
+      if (moved) { changed(); if (node.classList.contains('dec') && $('#p-decor').classList.contains('on')) renderDecor(); }
+    }
+    node.addEventListener('pointermove', mv); node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
+  });
+}
+
+/* ===================== save / open ===================== */
+function download(text) {
+  var a = el('a', '', document.body); a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript;charset=utf-8' })); a.download = 'cards.js'; a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+$('#save').addEventListener('click', function () {
+  pushHist();
+  var text = serialize();
+  modal(function (b) {
+    el('h2', '', b, 'Save your changes 保存');
+    var ol = el('ol', '', b), li = el('li', '', ol);
+    li.appendChild(document.createTextNode('Click the button to download '));
+    el('code', '', li, 'cards.js'); li.appendChild(document.createTextNode('. 点按钮下载文件。'));
+    var r = el('div', 'btns', li);
+    btn(r, '⬇ Download cards.js', '下载', 'primary', function () { download(text); dirty = false; setStatus('Downloaded cards.js ✓ — now move it into the data folder 已下载，请放进 data 文件夹'); });
+    var l2 = el('li', '', ol); l2.appendChild(document.createTextNode('Drag the downloaded '));
+    el('code', '', l2, 'cards.js'); l2.appendChild(document.createTextNode(' (look in your Downloads folder) into the '));
+    el('code', '', l2, 'data'); l2.appendChild(document.createTextNode(' folder inside landing-in-autumn, and choose “Replace”. 把下载的文件拖进 data 文件夹，选择“替换”。'));
+    var files = {}; allPaths().forEach(function (p) { if (pending[p]) files[p] = 1; });
+    var keys = Object.keys(files);
+    if (keys.length) {
+      var l3 = el('li', '', ol); l3.appendChild(document.createTextNode('Copy the files you chose into the folders below (they are not copied automatically). 把你选的文件复制到下面的文件夹：'));
+      var ul = el('ul', '', l3); keys.forEach(function (p) { var q = el('li', '', ul); el('code', '', q, pending[p]); q.appendChild(document.createTextNode('  →  ' + p.replace(/[^/]*$/, ''))); });
+    }
+    var l4 = el('li', '', ol); l4.appendChild(document.createTextNode('Open index.html to check. Keep a copy of your old cards.js first if you like. 打开 index.html 检查。'));
+    if (window.showSaveFilePicker) {
+      el('div', 'hint', b, 'Chrome shortcut: save straight into the data folder instead of downloading.');
+      var r2 = el('div', 'btns', b);
+      btn(r2, 'Save straight into data/cards.js…', '直接保存到文件', '', function () {
+        showSaveFilePicker({ suggestedName: 'cards.js', types: [{ description: 'JavaScript', accept: { 'text/javascript': ['.js'] } }] })
+          .then(function (h) { return h.createWritable().then(function (w) { return w.write(text).then(function () { return w.close(); }); }); })
+          .then(function () { dirty = false; setStatus('Saved ✓ 已保存'); closeModal(); })
+          .catch(function (e) { if (e && e.name !== 'AbortError') setStatus('Could not save directly: ' + e.message + ' — use the download button 请用下载按钮'); });
+      });
+    }
+    var r3 = el('div', 'btns', b); btn(r3, 'Close', '关闭', '', closeModal);
+  });
+});
+$('#openfile').addEventListener('click', function () { $('#openinput').click(); });
+$('#openinput').addEventListener('change', function () {
+  var f = this.files[0]; if (!f) return; var rd = new FileReader();
+  rd.onload = function () {
+    try { var fake = {}; new Function('window', rd.result)(fake); if (!fake.LIA) throw new Error('no data found'); loadData(fake.LIA, true); setStatus('Opened ' + f.name + ' ✓'); }
+    catch (e) { setStatus('That file could not be read: ' + e.message + ' 无法读取这个文件'); }
+  };
+  rd.readAsText(f); this.value = '';
+});
+
+/* ===================== start ===================== */
+function renderAll() { if (selDec >= S.decor.length) selDec = S.decor.length - 1; renderCards(); renderDecor(); renderScenes(); renderSettings(); renderOverlay(); }
+function loadData(d, mark) {
+  S = normalize(d); selId = S.cards.length ? S.cards[0].id : null; hist = []; histLast = JSON.stringify(clean());
+  renderAll(); fitPreview(); rebuildPreview(); if (mark) { dirty = true; changed(); }
+}
+function init() {
+  var src = window.LIA, ok = !!(src && src.cards);
+  loadData(ok ? src : { config: {}, scenes: {}, prompts: { 1: 'Question 1' }, cards: [] });
+  dirty = false; setMode('arrange'); setStatus();
+  if (!ok) setStatus('Could not read data/cards.js — starting empty. 没有读到 data/cards.js');
+  try {
+    var dr = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (dr && dr.data && JSON.stringify(dr.data) !== JSON.stringify(clean())) {
+      var bn = $('#banner'); bn.classList.remove('hidden'); bn.textContent = 'You have unsaved work from ' + new Date(dr.t).toLocaleString() + '. 有上次没保存的修改。 ';
+      btn(bn, 'Restore', '恢复', 'sm primary', function () { loadData(dr.data, true); bn.classList.add('hidden'); });
+      btn(bn, 'Discard', '放弃', 'sm', function () { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} bn.classList.add('hidden'); });
+    }
+  } catch (e) {}
+  setTimeout(fitPreview, 50);
+}
+window.LIA_EDIT = { state: function () { return S; }, serialize: serialize };   // for testing
+init();
+})();
+</script>
+</body>
+</html>

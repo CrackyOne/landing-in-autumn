@@ -1,0 +1,4 @@
+Backup of the first (cartoon-style) version, saved before the realistic restyle.
+Double-click index.html in this folder to open it on its own. edit.html here edits this old version.
+Put real photos/audio/video in this folder's assets/ if you ever want this version to show them
+(assets are shared by path only if you copy them; the main site's assets/ folder is not used here).
