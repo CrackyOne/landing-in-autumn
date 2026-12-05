@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Landing in Autumn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <canvas id="leaves" width="1920" height="1080"></canvas>
+  <div id="camera">
+    <div id="board"></div>
+    <svg id="yarn" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+    <div id="cards"></div>
+    <svg id="pins" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+    <div id="props"></div>
+  </div>
+  <div id="subtitle"></div>
+  <div id="hud"></div>
+  <div id="intro"><div id="introHint">Click or press any key to begin</div><div id="introText"></div></div>
+</div>
+<!-- Plain scripts (not ES modules) so this works when double-clicked from disk (file://). -->
+<script src="data/cards.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

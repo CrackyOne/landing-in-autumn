@@ -1,0 +1,15 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large media: keep these out of Git, back them up separately
+assets/video/*.mp4
+assets/video/*.mov
+assets/video/*.webm
+*.mkv
+*.wav
+recordings-backup/
+
+# Screen-recording backup of the presentation
+backup-recording/
